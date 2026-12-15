@@ -801,6 +801,13 @@ header{background:rgba(251,248,241,.82)}
 .sim-dialog p.legal-note{color:#9da6a3;font-size:12px;margin:12px 0 0}
 .sim-dialog .legal-note a{color:#ffd35c}
 @media (max-width:720px){.foot-contact{justify-content:center;text-align:center}.foot-legal{text-align:center;margin:0 auto}}
+
+/* llamado sobre el Kit de arranque */
+.kit-callout{margin:0 0 18px;text-align:center;font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(22px,2.8vw,32px);line-height:1.2;color:#172e26;letter-spacing:-.01em}
+.kit-callout .kc-q{display:inline-block;padding:4px 14px;margin-right:6px;border-radius:12px;background:linear-gradient(160deg,#1b3a2f,#0d2019);color:#ffd35c;box-shadow:0 8px 20px -12px rgba(13,32,25,.6)}
+.kit-callout .kc-a{color:#7a4c00}
+.kit-callout .kc-arrow{display:block;margin:6px auto 0;width:22px;height:22px;color:#c79a2b}
+@media(max-width:560px){.kit-callout .kc-q{display:table;margin:0 auto 8px}}
 </style>
 </head>
 <body>
@@ -854,6 +861,7 @@ header{background:rgba(251,248,241,.82)}
     <!-- KIT DE ARRANQUE -->
     <section class="sec-kit" aria-label="Kit de arranque para emprendedores">
       <div class="wrap">
+        <p class="kit-callout"><span class="kc-q">¿Eres emprendedor?</span> <span class="kc-a">¡Este paquete inicial es la mejor opción!</span><svg class="kc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5 13l7 7 7-7"/></svg></p>
         <div class="kit-band">
           <div class="kb-text">
             <div class="eyebrow">Para emprender · Todo listo desde el día uno</div>
