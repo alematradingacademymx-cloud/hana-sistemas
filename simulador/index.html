@@ -1071,7 +1071,8 @@ header .nav{justify-content:space-between}
   var items=gsap.utils.toArray(sel).filter(function(el){return !el.closest('.hero')});
   gsap.set(items,{opacity:0,y:30});
   items.forEach(function(el){el.classList.add('reveal-init')});
-  function show(batch){gsap.to(batch,{opacity:1,y:0,duration:.75,ease:'power3.out',stagger:.09,overwrite:true,clearProps:'transform'})}
+  function show(batch){gsap.to(batch,{opacity:1,y:0,duration:.75,ease:'power3.out',stagger:.09,overwrite:true,clearProps:'transform'});
+    setTimeout(function(){batch.forEach(function(el){if(parseFloat(getComputedStyle(el).opacity)<.95){gsap.killTweensOf(el);el.style.opacity='1';el.style.transform='none';}})},1600);}
   ScrollTrigger.batch(items,{start:'top 90%',end:'bottom 10%',onEnter:show,onEnterBack:show,onLeave:show,onLeaveBack:show});
   // red de seguridad: nada se queda invisible
   setTimeout(function(){items.forEach(function(el){var r=el.getBoundingClientRect(); if(r.bottom<0||r.top<innerHeight){ if(parseFloat(getComputedStyle(el).opacity)<.95) gsap.to(el,{opacity:1,y:0,duration:.4}); }})},6000);
