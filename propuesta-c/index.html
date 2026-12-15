@@ -534,6 +534,47 @@ details{background:transparent}
 .output{background:var(--glass),#0e1630}
 @media (prefers-reduced-motion:reduce){.beam::after{animation:none}.pack:hover,.case:hover,.verb:hover{transform:none}}
 .entry-first{margin:0 0 22px}
+/* ---- Proporciones y centrado (revisión 1) ---- */
+/* puntero: flecha sobre texto, mano en lo que se puede tocar, barra de escritura solo en campos */
+html,body{cursor:default}
+a,button,summary,label,select,[role=button],.print-card,.cover,.filters button,.chips button,.theme-row button{cursor:pointer}
+input[type=text],textarea{cursor:text}
+/* precio y "MXN" siempre en la misma línea base; si no cabe, baja ordenado */
+.price{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;row-gap:2px}
+.price small{white-space:nowrap}
+@media(max-width:640px){
+  .hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:center}
+  .stat b{font-size:24px}
+  .scan-steps{flex-direction:column;gap:2px}
+  .scan-steps i{transform:rotate(90deg);line-height:1}
+  .theme-row>span{flex-basis:100%;text-align:center}
+  .opera .wrap{gap:10px}
+  .op{padding:16px 14px}
+  .op .ic{width:34px;height:34px;border-radius:10px}
+  .foot{justify-content:center;text-align:center}
+}
+@media(max-width:480px){
+  .maint-opts{grid-template-columns:minmax(0,1fr)}
+  .maint-plan>p{min-height:0}
+}
+@media(max-width:480px){
+  .opera .wrap{grid-template-columns:minmax(0,1fr)}
+  .op{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:12px;align-items:start}
+  .op .ic{grid-row:span 2}
+  .op b{margin:0 0 2px}
+}
+@media(max-width:1200px){
+  .hero .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-stats{gap:22px}
+}
+@media(max-width:1100px){
+  .maint-grid{grid-template-columns:minmax(0,1fr)}
+  .maint-plan>p{min-height:0}
+}
+@media(min-width:641px) and (max-width:960px){
+  .growth-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .growth-steps .garrow{display:none}
+}
 </style>
 </head>
 <body>
