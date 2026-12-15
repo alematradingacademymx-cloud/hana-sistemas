@@ -1930,8 +1930,10 @@ header{background:rgba(251,248,241,.82)}
   var items=gsap.utils.toArray(sel).filter(function(el){return !el.closest('.hero')});
   gsap.set(items,{opacity:0,y:30});
   items.forEach(function(el){el.classList.add('reveal-init')});
-  ScrollTrigger.batch(items,{start:'top 90%',once:true,
-    onEnter:function(batch){gsap.to(batch,{opacity:1,y:0,duration:.75,ease:'power3.out',stagger:.09,overwrite:true,clearProps:'transform'})}});
+  function show(batch){gsap.to(batch,{opacity:1,y:0,duration:.75,ease:'power3.out',stagger:.09,overwrite:true,clearProps:'transform'})}
+  ScrollTrigger.batch(items,{start:'top 90%',end:'bottom 10%',onEnter:show,onEnterBack:show,onLeave:show,onLeaveBack:show});
+  // red de seguridad: nada se queda invisible
+  setTimeout(function(){items.forEach(function(el){var r=el.getBoundingClientRect(); if(r.bottom<0||r.top<innerHeight){ if(parseFloat(getComputedStyle(el).opacity)<.95) gsap.to(el,{opacity:1,y:0,duration:.4}); }})},6000);
   // Al filtrar el portafolio, las tarjetas visibles entran suave
   document.querySelectorAll('.filters button').forEach(function(btn){
     btn.addEventListener('click',function(){
