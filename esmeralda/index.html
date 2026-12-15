@@ -768,7 +768,25 @@ header{background:rgba(251,248,241,.82)}
 :root{--muted:#3f5149;--faint:#4f6159}
 .stat b{font-variant-numeric:tabular-nums}
 .gsap-ready .reveal-init{will-change:transform,opacity}
-.case.news-row>.cover{background:#0f121a!important}</style>
+.case.news-row>.cover{background:#0f121a!important}/* ===== Botones metálicos (Liquid Metal de Paper Shaders + respaldo CSS) ===== */
+.btn.lm{position:relative;isolation:isolate;border:0!important;background:transparent!important;box-shadow:0 10px 26px -12px rgba(0,0,0,.45)}
+.btn.lm>.lm-fx{position:absolute;inset:0;border-radius:inherit;z-index:-2;overflow:hidden;pointer-events:none;
+  background:linear-gradient(115deg,#7a5a1e 0%,#f7e3a3 18%,#b8892e 34%,#fff4cf 50%,#a8792a 66%,#f1d58a 82%,#6f5119 100%);background-size:220% 100%;
+  animation:lm-sheen 6s linear infinite}
+.btn.lm.lm-silver>.lm-fx{background:linear-gradient(115deg,#5c6670 0%,#e9eef2 18%,#8e99a3 34%,#ffffff 50%,#7f8a94 66%,#dfe6eb 82%,#4f5962 100%);background-size:220% 100%}
+.btn.lm>.lm-fx canvas{position:absolute;inset:0;width:100%!important;height:100%!important;opacity:0;transition:opacity .5s}
+.btn.lm>.lm-fx.live canvas{opacity:1}
+.btn.lm::before{content:"";position:absolute;inset:3px;border-radius:inherit;z-index:-1;background:var(--lm-fill)}
+.btn.lm.btn-gold{--lm-fill:linear-gradient(180deg,#ffe28a,#ffc63a);color:#241a00}
+.btn.lm.btn-ghost{--lm-fill:linear-gradient(180deg,#183a30,#0f2a22);color:#f3f6f5}
+.btn.lm.btn-green{--lm-fill:linear-gradient(180deg,#3ae07a,#22c35f);color:#04240f}
+.btn.lm::after{content:"";position:absolute;inset:3px;border-radius:inherit;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 45%);mix-blend-mode:soft-light}
+.btn.lm:hover{transform:translateY(-1px)}
+.btn.lm:hover>.lm-fx{animation-duration:2.5s}
+@keyframes lm-sheen{to{background-position:-220% 0}}
+@media (prefers-reduced-motion:reduce){.btn.lm>.lm-fx{animation:none}}
+</style>
 </head>
 <body>
 
@@ -1958,6 +1976,44 @@ if(hero&&!reduce){
       u_fit:0,u_scale:1,u_rotation:0,u_originX:.5,u_originY:.5,u_offsetX:0,u_offsetY:0,u_worldWidth:0,u_worldHeight:0},undefined,.22);
     hero.classList.add('has-shader'); requestAnimationFrame(()=>box.classList.add('on'));
   }catch(e){ /* sin WebGL o sin red: queda el fondo estático */ }
+}
+</script>
+<script type="module">
+// Botones metálicos: Liquid Metal (Paper Shaders 0.0.84) en los botones visibles, con un tope de efectos activos
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const btns=[...document.querySelectorAll('.btn')].filter(b=>!b.closest('.phone,.ml-qr'));
+btns.forEach(b=>{
+  b.classList.add('lm'); if(b.classList.contains('btn-ghost')) b.classList.add('lm-silver');
+  const fx=document.createElement('span'); fx.className='lm-fx'; fx.setAttribute('aria-hidden','true'); b.prepend(fx);
+});
+if(!reduce && 'IntersectionObserver' in window){
+  try{
+    const P=await import('https://cdn.jsdelivr.net/npm/@paper-design/shaders@0.0.84/+esm');
+    const {ShaderMount,liquidMetalFragmentShader,getShaderColorFromString,emptyPixel}=P;
+    const test=document.createElement('canvas'); if(!test.getContext('webgl2')) throw 0;
+    const MAX=matchMedia('(max-width:760px)').matches?6:12;
+    const live=new Map(), waiting=new Set();
+    const base={u_colorBack:getShaderColorFromString('#00000000'),u_image:emptyPixel,u_repetition:2,u_shiftRed:.3,u_shiftBlue:.3,u_contour:.4,
+      u_softness:.1,u_distortion:.07,u_angle:70,u_shape:0,u_isImage:false,
+      u_fit:0,u_scale:1,u_rotation:0,u_originX:.5,u_originY:.5,u_offsetX:0,u_offsetY:0,u_worldWidth:0,u_worldHeight:0};
+    function mount(b){
+      if(live.has(b)||live.size>=MAX) {waiting.add(b);return}
+      const fx=b.querySelector('.lm-fx');
+      try{
+        const tint=b.classList.contains('lm-silver')?'#ffffff':'#ffd35c';
+        const m=new ShaderMount(fx,liquidMetalFragmentShader,{...base,u_colorTint:getShaderColorFromString(tint)},undefined,.6,0,1,600000);
+        live.set(b,m); waiting.delete(b); requestAnimationFrame(()=>fx.classList.add('live'));
+      }catch(e){ waiting.delete(b); }
+    }
+    function unmount(b){
+      const m=live.get(b); waiting.delete(b); if(!m) return;
+      const fx=b.querySelector('.lm-fx'); fx.classList.remove('live');
+      try{m.dispose()}catch(e){} fx.querySelectorAll('canvas').forEach(c=>c.remove()); live.delete(b);
+      for(const w of waiting){ if(live.size>=MAX) break; mount(w); }
+    }
+    const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?mount(e.target):unmount(e.target)),{rootMargin:'80px'});
+    btns.forEach(b=>io.observe(b));
+  }catch(e){ /* sin WebGL2 o sin red: se queda el acabado metálico en CSS */ }
 }
 </script>
 </body>
