@@ -818,7 +818,42 @@ header .nav{justify-content:space-between}
   .sp-more-box{flex-direction:column;align-items:stretch;text-align:center;padding:20px}
   header .nav .btn-sm{padding:9px 12px;font-size:13px}
 }
-.sp-peek{display:none}@media(max-width:640px){.sp-peek{display:inline-flex}}</style>
+.sp-peek{display:none}@media(max-width:640px){.sp-peek{display:inline-flex}}
+/* contacto y aviso de privacidad */
+.foot-extra{display:flex;flex-direction:column;gap:12px;margin-top:18px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08)}
+.foot-contact{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:13.5px;font-weight:600;color:#bcc4c1}
+.foot-contact b{color:#ffd35c;letter-spacing:.04em}
+.foot-contact a{color:#f3f6f5;text-decoration:none;border-bottom:1px solid rgba(255,211,92,.45)}
+.foot-contact a:hover,.foot-contact a:focus-visible{color:#ffd35c}
+.foot-legal{margin:0;font-size:12.5px;line-height:1.55;color:#9da6a3;max-width:860px}
+.foot-legal a{color:#ffd35c}
+.legal-note{margin:10px 0 0;font-size:12px;line-height:1.5;color:var(--muted)}
+.legal-note a{color:inherit;font-weight:700;text-decoration:underline}
+.sim-dialog p.legal-note{color:#9da6a3;font-size:12px;margin:12px 0 0}
+.sim-dialog .legal-note a{color:#ffd35c}
+@media (max-width:720px){.foot-contact{justify-content:center;text-align:center}.foot-legal{text-align:center;margin:0 auto}}
+.sp-extra{max-width:900px;margin:16px auto 0;align-items:center;text-align:center}.sp-extra .foot-contact{justify-content:center}.sp-extra .foot-legal{text-align:center;margin:0 auto}
+
+/* vista real de tarjeta */
+.sim-real{margin:12px 0 0;padding:12px;border-radius:14px;border:1px dashed rgba(255,211,92,.4);background:rgba(255,211,92,.05);text-align:center}
+.sim-real .btn{width:100%}
+.sim-real-note{margin:8px 0 0!important;font-size:13px!important;color:#ffd35c!important;font-weight:700}
+.real-box{margin-top:22px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;padding:26px 30px;border-radius:var(--r);
+  background:radial-gradient(420px 240px at 100% 50%,rgba(255,211,92,.18),transparent 70%),linear-gradient(160deg,#173a2e,#0f251d);border:1px solid rgba(255,211,92,.3);color:#f3f6f5;
+  box-shadow:0 30px 60px -36px rgba(13,32,25,.7)}
+.real-box .rb-kicker{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#ffd35c}
+.real-box h3{margin:8px 0 8px;font-family:Archivo,sans-serif;font-size:clamp(22px,2.6vw,30px);font-weight:900;line-height:1.15;color:#f3f6f5}
+.real-box p{margin:0 0 16px;color:#bcc4c1;font-size:15px;line-height:1.55;max-width:560px}
+.real-box .rb-list{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.real-box .rb-list li{padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#e7ecea}
+.real-box .rb-btns{display:flex;flex-wrap:wrap;gap:10px}
+.rb-phone{position:relative;width:236px;height:470px;border-radius:38px;padding:9px;background:linear-gradient(160deg,#2a3b35,#0a1512);box-shadow:0 30px 60px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.12) inset}
+.rb-phone::before{content:"";position:absolute;top:15px;left:50%;transform:translateX(-50%);width:70px;height:18px;border-radius:12px;background:#050b09;z-index:2}
+.rb-screen{position:relative;width:100%;height:100%;border-radius:30px;overflow:hidden;background:#0d1f19}
+.rb-screen iframe{position:absolute;top:0;left:0;width:390px;height:843px;border:0;transform:scale(.5590);transform-origin:0 0;pointer-events:none}
+.rb-screen a{position:absolute;inset:0;z-index:3}
+@media(max-width:860px){.real-box{grid-template-columns:1fr;padding:22px;text-align:left}.rb-phone{margin:0 auto}}
+</style>
 </head>
 <body>
 <header>
@@ -913,7 +948,12 @@ header .nav{justify-content:space-between}
                   <button type="button" class="btn btn-green" id="simSend">Enviar mi propuesta por WhatsApp</button>
                   <button type="button" class="btn btn-ghost" id="simClose">Seguir editando</button>
                 </div>
+                <div class="sim-real">
+                  <a class="btn btn-ghost" href="../t/hana/" target="_blank" rel="noopener">Vista previa de una tarjeta real</a>
+                  <p class="sim-real-note">Así se vería tu tarjeta con tu información</p>
+                </div>
                 <p class="sim-status" id="simStatus" role="status"></p>
+                <p class="legal-note">Al enviar tus datos aceptas nuestro <a href="../aviso-de-privacidad/">Aviso de Privacidad</a>. Usamos tu información solo para cotizarte, activar tu servicio y darte seguimiento. No vendemos tus datos. Puedes ejercer tus derechos ARCO poniendote en contacto con nosotros.</p>
               </dialog>
             </div>
     </div>
@@ -930,7 +970,7 @@ header .nav{justify-content:space-between}
     </div>
   </section>
 </main>
-<footer class="sp-foot"><b>Hana Sistemas</b> · 하나 · Un solo sistema para tu negocio</footer>
+<footer class="sp-foot"><b>Hana Sistemas</b> · 하나 · Un solo sistema para tu negocio<div class="foot-extra sp-extra"><div class="foot-contact"><b>Contacto</b><a href="https://wa.me/525611723593" target="_blank" rel="noopener">WhatsApp 56 1172 3593</a><a href="mailto:soporte@hanasistemas.com">soporte@hanasistemas.com</a><span>CDMX · Col. del Valle · CP 03100</span><a href="../aviso-de-privacidad/">Aviso de Privacidad</a></div><p class="foot-legal">Al enviar tus datos aceptas nuestro <a href="../aviso-de-privacidad/">Aviso de Privacidad</a>. Usamos tu información solo para cotizarte, activar tu servicio y darte seguimiento. No vendemos tus datos. Puedes ejercer tus derechos ARCO poniendote en contacto con nosotros.</p></div></footer>
 <script>
 (function(){
   var phone=document.getElementById('miniLanding'), note=document.getElementById('mlNote');
