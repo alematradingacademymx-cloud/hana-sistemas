@@ -808,6 +808,26 @@ header{background:rgba(251,248,241,.82)}
 .kit-callout .kc-a{color:#7a4c00}
 .kit-callout .kc-arrow{display:block;margin:6px auto 0;width:22px;height:22px;color:#c79a2b}
 @media(max-width:560px){.kit-callout .kc-q{display:table;margin:0 auto 8px}}
+
+/* vista real de tarjeta */
+.sim-real{margin:12px 0 0;padding:12px;border-radius:14px;border:1px dashed rgba(255,211,92,.4);background:rgba(255,211,92,.05);text-align:center}
+.sim-real .btn{width:100%}
+.sim-real-note{margin:8px 0 0!important;font-size:13px!important;color:#ffd35c!important;font-weight:700}
+.real-box{margin-top:22px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;padding:26px 30px;border-radius:var(--r);
+  background:radial-gradient(420px 240px at 100% 50%,rgba(255,211,92,.18),transparent 70%),linear-gradient(160deg,#173a2e,#0f251d);border:1px solid rgba(255,211,92,.3);color:#f3f6f5;
+  box-shadow:0 30px 60px -36px rgba(13,32,25,.7)}
+.real-box .rb-kicker{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#ffd35c}
+.real-box h3{margin:8px 0 8px;font-family:Archivo,sans-serif;font-size:clamp(22px,2.6vw,30px);font-weight:900;line-height:1.15;color:#f3f6f5}
+.real-box p{margin:0 0 16px;color:#bcc4c1;font-size:15px;line-height:1.55;max-width:560px}
+.real-box .rb-list{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.real-box .rb-list li{padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#e7ecea}
+.real-box .rb-btns{display:flex;flex-wrap:wrap;gap:10px}
+.rb-phone{position:relative;width:236px;height:470px;border-radius:38px;padding:9px;background:linear-gradient(160deg,#2a3b35,#0a1512);box-shadow:0 30px 60px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.12) inset}
+.rb-phone::before{content:"";position:absolute;top:15px;left:50%;transform:translateX(-50%);width:70px;height:18px;border-radius:12px;background:#050b09;z-index:2}
+.rb-screen{position:relative;width:100%;height:100%;border-radius:30px;overflow:hidden;background:#0d1f19}
+.rb-screen iframe{position:absolute;top:0;left:0;width:390px;height:843px;border:0;transform:scale(.5590);transform-origin:0 0;pointer-events:none}
+.rb-screen a{position:absolute;inset:0;z-index:3}
+@media(max-width:860px){.real-box{grid-template-columns:1fr;padding:22px;text-align:left}.rb-phone{margin:0 auto}}
 </style>
 </head>
 <body>
@@ -983,12 +1003,31 @@ header{background:rgba(251,248,241,.82)}
                   <button type="button" class="btn btn-green" id="simSend">Enviar mi propuesta por WhatsApp</button>
                   <button type="button" class="btn btn-ghost" id="simClose">Seguir editando</button>
                 </div>
+                <div class="sim-real">
+                  <a class="btn btn-ghost" href="../t/hana/" target="_blank" rel="noopener">Vista previa de una tarjeta real</a>
+                  <p class="sim-real-note">Así se vería tu tarjeta con tu información</p>
+                </div>
                 <p class="sim-status" id="simStatus" role="status"></p>
                 <p class="legal-note">Al enviar tus datos aceptas nuestro <a href="../aviso-de-privacidad/">Aviso de Privacidad</a>. Usamos tu información solo para cotizarte, activar tu servicio y darte seguimiento. No vendemos tus datos. Puedes ejercer tus derechos ARCO poniendote en contacto con nosotros.</p>
               </dialog>
             </div>
           </div>
         </article>
+        <div class="real-box">
+          <div>
+            <div class="rb-kicker">Vista real · Tarjeta activa</div>
+            <h3>Ve una tarjeta digital terminada</h3>
+            <p>Esta es la tarjeta de Hana Sistemas, hecha igual que la tuya. Ábrela en tu celular, toca los botones, guarda el contacto y escanea su QR.</p>
+            <ul class="rb-list"><li>WhatsApp y llamada</li><li>Sitio web</li><li>Guardar contacto</li><li>Redes sociales</li><li>QR para compartir</li></ul>
+            <div class="rb-btns">
+              <a class="btn btn-gold" href="../t/hana/" target="_blank" rel="noopener">Ver tarjeta real</a>
+              <button class="btn btn-ghost" type="button" data-pack="tarjeta">Quiero la mía · $990</button>
+            </div>
+          </div>
+          <div class="rb-phone" aria-hidden="true">
+            <div class="rb-screen"><iframe src="../t/hana/" title="Vista previa de la tarjeta digital de Hana Sistemas" loading="lazy" tabindex="-1"></iframe><a href="../t/hana/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a></div>
+          </div>
+        </div>
       </div>
     </section>
     <!-- CRECIMIENTO -->
