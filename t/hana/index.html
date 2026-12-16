@@ -143,6 +143,26 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 .d1{animation-delay:.05s}.d2{animation-delay:.15s}.d3{animation-delay:.25s}.d4{animation-delay:.35s}.d5{animation-delay:.45s}.d6{animation-delay:.55s}.d7{animation-delay:.65s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}}
 @media (max-width:360px){.wordmark{font-size:30px}.qa .ic{width:52px;height:52px}.services{grid-template-columns:1fr}.share{grid-template-columns:1fr;justify-items:center;text-align:center}}
+
+/* redes sociales */
+.btn-social svg{color:var(--gold)}
+.sheet{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,10,7,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:.25s}
+.sheet.open{opacity:1;visibility:visible}
+.sheet-box{width:100%;max-width:440px;padding:10px 20px calc(24px + env(safe-area-inset-bottom,0px));border-radius:26px 26px 0 0;background:linear-gradient(180deg,#143128,#0d1f19);border:1px solid var(--line2);border-bottom:0;transform:translateY(30px);transition:.3s cubic-bezier(.2,.7,.2,1)}
+.sheet.open .sheet-box{transform:none}
+@media(min-width:520px){.sheet{align-items:center}.sheet-box{border-radius:26px;border-bottom:1px solid var(--line2)}}
+.grab{width:42px;height:5px;border-radius:9px;background:rgba(255,255,255,.2);margin:4px auto 14px}
+.sheet h3{margin:0 0 4px;font-family:Archivo,sans-serif;font-size:20px;font-weight:900}
+.sheet .sub{margin:0 0 16px;font-size:13.5px;color:var(--muted)}
+.soc-list{display:grid;gap:10px}
+.soc{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;border:1px solid var(--line2);background:rgba(255,255,255,.035);text-decoration:none;font-weight:800;font-size:15px}
+.soc .si{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+.soc .si svg{width:22px;height:22px;color:#fff}
+.soc .fb{background:#1877f2}.soc .ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}.soc .tt{background:#111;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.soc .st{margin-left:auto;font-size:12px;font-weight:800;color:var(--faint)}
+.soc[href]:hover{border-color:rgba(255,211,92,.55)}
+.soc[aria-disabled="true"]{opacity:.6;cursor:default}
+.sheet-close{margin-top:16px;width:100%;min-height:48px;border-radius:14px;border:1px solid var(--line2);background:transparent;font-weight:800;cursor:pointer}
 </style>
 </head>
 <body>
@@ -177,6 +197,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
   <div class="ctas rise d5">
     <button class="btn btn-gold" id="saveBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>Guardar contacto</button>
     <a class="btn btn-line" id="waBtn" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.06c-.24.68-1.42 1.3-1.96 1.35-.5.05-1.13.07-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.5-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.62-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.68-.17 1.37z"/></svg>Escríbenos por WhatsApp</a>
+    <button class="btn btn-line btn-social" id="socialBtn" type="button" aria-haspopup="dialog" aria-controls="socialSheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Síguenos en redes</button>
   </div>
 
   <section class="sec rise d6" aria-labelledby="svcT">
@@ -222,6 +243,19 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
     <a href="../../">Conoce todos nuestros servicios</a> · <a href="../../aviso-de-privacidad/">Aviso de Privacidad</a>
   </footer>
 </main>
+<div class="sheet" id="socialSheet" role="dialog" aria-modal="true" aria-labelledby="socT" hidden>
+  <div class="sheet-box">
+    <div class="grab" aria-hidden="true"></div>
+    <h3 id="socT">Síguenos en redes</h3>
+    <p class="sub">Contenido, casos reales y novedades de Hana Sistemas.</p>
+    <div class="soc-list">
+      <a class="soc" data-net="facebook"><span class="si fb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6z"/></svg></span>Facebook<span class="st"></span></a>
+      <a class="soc" data-net="instagram"><span class="si ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span>Instagram<span class="st"></span></a>
+      <a class="soc" data-net="tiktok"><span class="si tt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.6 4 3.8v3.4c-1.5.1-2.9-.4-4-1.1v6.3c0 3.6-2.8 5.9-5.9 5.9A5.9 5.9 0 0 1 5 15.4c0-3.5 3-6.2 6.6-5.8v3.5c-1.6-.4-3.1.7-3.1 2.3 0 1.4 1.1 2.4 2.4 2.4 1.4 0 2.4-1 2.4-2.6V3z"/></svg></span>TikTok<span class="st"></span></a>
+    </div>
+    <button class="sheet-close" id="socialClose" type="button">Cerrar</button>
+  </div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -2560,6 +2594,21 @@ var qrcode = function() {
   document.getElementById('shareTop').addEventListener('click',share);
   document.getElementById('copyBtn').addEventListener('click',copy);
 
+
+  /* Redes sociales: pega aquí el enlace de cada red cuando esté lista */
+  var SOCIAL={facebook:'',instagram:'',tiktok:''};
+  var sheet=document.getElementById('socialSheet'),lastFocus=null;
+  document.querySelectorAll('.soc').forEach(function(a){
+    var u=SOCIAL[a.getAttribute('data-net')],st=a.querySelector('.st');
+    if(u){a.href=u;a.target='_blank';a.rel='noopener';st.textContent='Abrir ›'}
+    else{a.setAttribute('aria-disabled','true');a.setAttribute('role','link');st.textContent='Muy pronto'}
+  });
+  function openSheet(){lastFocus=document.activeElement;sheet.hidden=false;requestAnimationFrame(function(){sheet.classList.add('open')});document.getElementById('socialClose').focus()}
+  function closeSheet(){sheet.classList.remove('open');setTimeout(function(){sheet.hidden=true},300);if(lastFocus)lastFocus.focus()}
+  document.getElementById('socialBtn').addEventListener('click',openSheet);
+  document.getElementById('socialClose').addEventListener('click',closeSheet);
+  sheet.addEventListener('click',function(e){if(e.target===sheet)closeSheet()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sheet.hidden)closeSheet()});
   try{
     var q=qrcode(0,'M');q.addData(url);q.make();
     document.getElementById('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});
