@@ -11,9 +11,8 @@ Sitio de Hana Sistemas en HTML, CSS y JavaScript, sin instalación ni compilaci�
 - `t/hana/` — tarjeta digital de Hana Sistemas, activa.
 - `demos/agenda/` y `demos/lealtad/` — demostraciones de la agenda en línea y del programa de lealtad.
 - `aviso-de-privacidad/` — aviso legal.
-- `prueba-orden/` — página de prueba con las mismas secciones y otro acomodo. No aparece en buscadores (`noindex`).
 - `tarjetadigitalhana/` — redirección a `t/hana/`.
-- `prueba/`, `prueba-*/` (salvo `prueba-orden/`), `propuesta-*/`, `colores-*/` y `esmeralda/` — pruebas anteriores; hoy solo redirigen.
+- `prueba/`, `prueba-*/`, `propuesta-*/`, `colores-*/` y `esmeralda/` — pruebas anteriores; hoy solo redirigen.
 - `og-hana.png` — imagen que se muestra al compartir el enlace.
 - `CNAME` — dominio propio del sitio.
 - `.nojekyll` — le dice a GitHub Pages que sirva los archivos tal cual, sin procesarlos con Jekyll.
