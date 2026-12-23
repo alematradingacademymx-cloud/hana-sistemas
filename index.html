@@ -1160,6 +1160,18 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
   .pf-tiles.tres .pf-tile:last-child .cover{grid-row:1/3;aspect-ratio:auto;height:100%;min-height:116px;border-radius:15px 0 0 15px}
 }
 @media(prefers-reduced-motion:reduce){.pf-tile .cover img{transition:none}}
+
+/* ===== Modalidad: administrado o con código ===== */
+.pl{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:14px 0 10px;padding:4px;border-radius:14px;background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.14)}
+.pl button{min-height:44px;padding:8px 6px;border:0;border-radius:10px;background:none;color:#cfd8d4;font:800 14px Manrope,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.pl button:hover{color:#fff}
+.pl button[aria-pressed=true]{background:#ffd35c;color:#241a00}
+.pl-n{margin:0 0 4px!important;font-size:13.5px!important;line-height:1.5;color:#b9c4bf!important;min-height:61px}
+.stk .pl-n{min-height:0}
+.pack .price{white-space:normal}
+.bw-plan{margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.12)}
+.bw-plan b{font-size:15px;color:#f3f6f5}.bw-plan .pl{margin-top:9px}.bw-plan .pl-n{min-height:0}
+@media(max-width:760px){.pl-n{min-height:0}}
 </style>
 </head>
 <body>
@@ -1598,7 +1610,7 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
             <p>Tus clientes eligen el servicio, con su duración y precio, quién los atiende y un horario libre en vivo, desde su celular y sin descargar ninguna app. Les llega la confirmación y un recordatorio por WhatsApp. Tú ves tus citas del día en tu panel y bloqueas los días que no abres.</p>
             <div class="result"><span>Lo que resuelve:</span> menos llamadas para agendar, menos citas olvidadas y tu día organizado.</div>
             <div class="tags"><span>Agenda</span><span>Citas</span><span>Recordatorios</span><span>Panel</span></div>
-            <div class="nolink">Implementación $4,900 MXN + $490 MXN al mes (hosting, recordatorios por WhatsApp y soporte). Si ya tienes página o portal con Hana, implementación $2,900 MXN.</div>
+            <div class="nolink">Implementación $4,900 MXN + $490 MXN al mes (hosting, recordatorios por WhatsApp y soporte). Si ya tienes página o portal con Hana, implementación $2,900 MXN. Contrato mínimo de 12 meses.</div>
             <div class="go-row">
               <a class="btn btn-ghost btn-sm go" href="demos/agenda/" target="_blank" rel="noopener">Ver demostración ↗</a>
             </div>
@@ -1615,7 +1627,7 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
             <p>Tu cliente guarda su tarjeta de sellos en el celular escaneando un QR, sin descargar ninguna app. Cada visita suma un sello y tú ves en tu panel quién vuelve, cada cuánto y quién está cerca de su premio.</p>
             <div class="result"><span>Lo que resuelve:</span> que tus clientes regresen y sepas quiénes son.</div>
             <div class="tags"><span>Lealtad</span><span>Sellos</span><span>Panel</span><span>Avisos</span></div>
-            <div class="nolink">Implementación $2,900 MXN + $490 MXN al mes.</div>
+            <div class="nolink">Implementación $2,900 MXN + $490 MXN al mes. Contrato mínimo de 12 meses.</div>
             <div class="go-row">
               <a class="btn btn-ghost btn-sm go" href="demos/lealtad/" target="_blank" rel="noopener">Ver demostración ↗</a>
             </div>
@@ -1749,6 +1761,7 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
           <h3>Portal de clientes</h3>
           <p class="for">Para academias, consultorios y servicios que cobran cada mes y administran clientes.</p>
           <div class="price">$14,900 <small>MXN · pago único</small></div>
+          <div class="pl" data-plan="portal" role="group" aria-label="Modalidad"><button type="button" data-m="adm" aria-pressed="true">Administrado</button><button type="button" data-m="cod" aria-pressed="false">Con código</button></div><p class="pl-n" aria-live="polite">Requiere mantenimiento (desde $990/mes) para seguir en línea. Si cancelas, te llevas tu dominio, tus datos y tu contenido.</p>
           <ul>
             <li>Todo lo de la landing</li>
             <li>Login de clientes con usuario y contraseña</li>
@@ -1758,7 +1771,7 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
           </ul>
           <button class="btn btn-gold" data-pack="portal">Quiero el portal</button>
           <div class="time">Entrega: 2 a 3 semanas</div>
-          <div class="maint-line">+ Mantenimiento desde $990/mes<br>o <b>$9,900/año · 2 meses gratis</b></div>
+          <div class="maint-line"><span class="pl-op">+ Mantenimiento</span> desde $990/mes<br>o <b>$9,900/año · 2 meses gratis</b></div>
         </article>
 
         <article class="pack">
@@ -1766,6 +1779,7 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
           <h3>Sistema completo</h3>
           <p class="for">Para operaciones que necesitan una herramienta propia: terminal, cotizador, rastreo, punto de venta.</p>
           <div class="price">desde $24,900 <small>MXN</small></div>
+          <div class="pl" data-plan="sistema" role="group" aria-label="Modalidad"><button type="button" data-m="adm" aria-pressed="true">Administrado</button><button type="button" data-m="cod" aria-pressed="false">Con código</button></div><p class="pl-n" aria-live="polite">Requiere mantenimiento (desde $990/mes) para seguir en línea. Si cancelas, te llevas tu dominio, tus datos y tu contenido.</p>
           <ul>
             <li>Todo lo del portal de clientes</li>
             <li>Herramienta a la medida de tu operación</li>
@@ -1774,7 +1788,7 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
           </ul>
           <button class="btn btn-ghost" data-pack="sistema">Quiero el sistema</button>
           <div class="time">Entrega: 3 a 5 semanas</div>
-          <div class="maint-line">+ Mantenimiento desde $990/mes<br>o <b>$9,900/año · 2 meses gratis</b></div>
+          <div class="maint-line"><span class="pl-op">+ Mantenimiento</span> desde $990/mes<br>o <b>$9,900/año · 2 meses gratis</b></div>
         </article>
       </div>
       </div>
@@ -1840,7 +1854,7 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
         <p>¿Tus clientes regresan? Súmalo a tu tarjeta digital: cada visita suma un sello en su celular y tú ves quién vuelve y quién está cerca de su premio.</p>
         <div class="redes-rows">
           <div class="row"><span>Implementación: diseño de tu tarjeta de sellos, QR para tu mostrador, panel y capacitación</span><b>$2,900</b></div>
-          <div class="row"><span>Mensualidad: panel, tarjetas ilimitadas y avisos a tus clientes · o $4,900 al año, 2 meses gratis</span><b>+$490/mes</b></div>
+          <div class="row"><span>Mensualidad: panel, tarjetas ilimitadas y avisos a tus clientes · o $4,900 al año, 2 meses gratis · contrato mínimo de 12 meses, después mes a mes</span><b>+$490/mes</b></div>
         </div>
         <a class="btn btn-ghost btn-sm" href="demos/lealtad/" target="_blank" rel="noopener">Ver demostración ↗</a>
       </div>
@@ -1850,7 +1864,7 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
         <div class="redes-rows">
           <div class="row"><span>Implementación: tus servicios con duración y precio, tu equipo, tus horarios, panel y capacitación</span><b>$4,900</b></div>
           <div class="row"><span>Implementación si ya tienes página o portal con Hana</span><b>$2,900</b></div>
-          <div class="row"><span>Mensualidad: hosting, recordatorios por WhatsApp y soporte</span><b>+$490/mes</b></div>
+          <div class="row"><span>Mensualidad: hosting, recordatorios por WhatsApp y soporte · contrato mínimo de 12 meses, después mes a mes</span><b>+$490/mes</b></div>
         </div>
         <a class="btn btn-ghost btn-sm" href="demos/agenda/" target="_blank" rel="noopener">Ver demostración ↗</a>
       </div>
@@ -1894,6 +1908,7 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
           <h3>CRM de ventas y seguimiento</h3>
           <p class="for">Para quien hoy da seguimiento en libretas, chats sueltos o de memoria.</p>
           <div class="price">desde $19,900 <small>MXN · pago único, sin renta por usuario</small></div>
+          <div class="pl" data-plan="crm" role="group" aria-label="Modalidad"><button type="button" data-m="adm" aria-pressed="true">Administrado</button><button type="button" data-m="cod" aria-pressed="false">Con código</button></div><p class="pl-n" aria-live="polite">Requiere mantenimiento (desde $990/mes) para seguir en línea. Si cancelas, te llevas tu dominio, tus datos y tu contenido.</p>
           <details><summary>Qué incluye</summary>
           <ul>
             <li>Pipeline visual por etapas: nuevo, contactado, interesado, pago confirmado</li>
@@ -1915,6 +1930,7 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
           <h3>Academia en línea completa</h3>
           <p class="for">Para vender cursos en línea sin armar cinco herramientas sueltas.</p>
           <div class="price">desde $39,900 <small>MXN</small></div>
+          <div class="pl" data-plan="academia" role="group" aria-label="Modalidad"><button type="button" data-m="adm" aria-pressed="true">Administrado</button><button type="button" data-m="cod" aria-pressed="false">Con código</button></div><p class="pl-n" aria-live="polite">Requiere mantenimiento (desde $990/mes) para seguir en línea. Si cancelas, te llevas tu dominio, tus datos y tu contenido.</p>
           <details><summary>Qué incluye</summary>
           <ul>
             <li>Landing de venta y portal de alumnos con acceso por niveles</li>
@@ -1970,7 +1986,7 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
       </div>
       <div class="promise">
         <div><b><span>✓</span> El dominio es tuyo</b><p>Se registra a tu nombre desde el día uno. Nosotros solo somos el contacto técnico.</p></div>
-        <div><b><span>✓</span> Tus datos son tuyos</b><p>Si un día cancelas el mantenimiento, te entregamos tus datos y accesos. Sin candados.</p></div>
+        <div><b><span>✓</span> Tus datos son tuyos</b><p>Si cancelas, te entregamos tu dominio, tus datos y tu contenido. El mantenimiento se cancela con 30 días de aviso.</p></div>
         <div><b><span>✓</span> Cambios con precio antes</b><p>Lo que no estaba en el alcance se cotiza antes de tocar código. Tú decides si va.</p></div>
       </div>
     </div>
@@ -2048,6 +2064,7 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
           </details>
           </div>
         <div class="output">
+          <div class="bw-plan" id="bwPlan" hidden><b>¿Cómo lo quieres?</b><div class="pl" data-plan="brief" role="group" aria-label="Modalidad"><button type="button" data-m="adm" aria-pressed="true">Administrado</button><button type="button" data-m="cod" aria-pressed="false">Con código</button></div><p class="pl-n" aria-live="polite">Requiere mantenimiento (desde $990/mes) para seguir en línea. Si cancelas, te llevas tu dominio, tus datos y tu contenido.</p></div>
           <h3>Tu mensaje, listo para enviar</h3>
           <div class="est"><span id="estLabel">Portal de clientes · pago único</span><b id="estPrice">$14,900</b></div>
           <div class="est maint-est" id="estMaint" hidden><span id="estMaintLabel"></span><b id="estMaintPrice"></b></div>
@@ -2092,8 +2109,10 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
         </details>
         <details>
           <summary>¿El dominio queda a mi nombre o al de ustedes?</summary>
-          <p>A tu nombre, siempre. Tu dominio es tu dirección en internet y tu activo: se registra con tus datos como titular desde el día uno, y nosotros quedamos solo como contacto técnico. Así administramos la configuración y la renovación dentro de tu mantenimiento, sin que tengas que preocuparte por lo técnico, pero legalmente el dominio es tuyo. Si un día decides irte, te lo transferimos a una cuenta propia tuya y sigues operando sin perder tu dirección. Lo mismo con tus datos: son tuyos, y si cancelas el mantenimiento te entregamos copia y accesos. Nada de dominios secuestrados.</p>
+          <p>A tu nombre, siempre. Tu dominio es tu dirección en internet y tu activo: se registra con tus datos como titular desde el día uno, y nosotros quedamos solo como contacto técnico. Así administramos la configuración y la renovación dentro de tu mantenimiento, sin que tengas que preocuparte por lo técnico, pero legalmente el dominio es tuyo. Si un día decides irte, te lo transferimos a una cuenta propia tuya y conservas tu dirección. Lo mismo con tus datos y tu contenido: son tuyos y te entregamos copia. Nada de dominios secuestrados.</p>
         </details>
+        <details><summary>¿Qué diferencia hay entre «Administrado» y «Con código»?</summary><p>En <b>Administrado</b> pagas por usar tu sistema y Hana lo mantiene en línea con tu plan de mantenimiento; el código es de Hana. En <b>Con código</b> recibes además una copia del código, al terminar de pagarlo, para usarla y modificarla en tu negocio. No incluye revenderla, y Hana conserva la propiedad de su base para seguir usándola con otros clientes. Aplica en portal, sistema completo, CRM, academia y clases grabadas.</p></details>
+        <details><summary>¿Qué pasa si dejo de pagar el mantenimiento?</summary><p>El mantenimiento incluye el hosting, los respaldos y los cambios: es lo que mantiene tu sistema en línea. Si cancelas, avísanos con 30 días y te entregamos tu dominio, tus datos y tu contenido. Si tienes landing, también te llevas tu página. En un sistema Administrado, el sistema se apaga al terminar esos 30 días; si lo compraste Con código, puedes instalar tu copia en otro hosting. La agenda en línea y el programa de lealtad tienen un contrato mínimo de 12 meses; después, van mes a mes.</p></details>
         <details>
           <summary>¿Necesito saber de tecnología?</summary>
           <p>No. Te entregamos el sistema funcionando y te enseñamos a usar tu panel en una llamada o video corto. El mantenimiento se encarga de hosting, respaldos y de que nada se caiga.</p>
@@ -2165,12 +2184,30 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
     crm:{name:"CRM de ventas y seguimiento",price:"desde $19,900",label:"CRM de ventas y seguimiento · según alcance"},
     academia:{name:"Academia en línea llave en mano",price:"desde $39,900",label:"Academia en línea llave en mano · según alcance",note:"Incluye la suite de clases grabadas con evaluaciones y progreso por alumno."},
 clases:{name:"Suite de clases grabadas",price:"desde $19,900",label:"Suite de clases grabadas · según alcance",note:"Temas por pasos, evaluaciones, audiolibros y progreso por alumno."},
-agenda:{name:"Agenda en línea",price:"$4,900",label:"Agenda en línea · implementación",note:"Mensualidad de la agenda en línea: $490 MXN al mes (hosting, recordatorios por WhatsApp y soporte). La implementación es de $2,900 MXN si ya tengo página o portal con Hana."},
-lealtad:{name:"Programa de lealtad con sellos",price:"$2,900",label:"Programa de lealtad · implementación",note:"Mensualidad del programa de lealtad: $490 MXN al mes, o $4,900 MXN al año (2 meses gratis)."},
+agenda:{name:"Agenda en línea",price:"$4,900",label:"Agenda en línea · implementación",note:"Mensualidad de la agenda en línea: $490 MXN al mes (hosting, recordatorios por WhatsApp y soporte). La implementación es de $2,900 MXN si ya tengo página o portal con Hana. Contrato mínimo de 12 meses."},
+lealtad:{name:"Programa de lealtad con sellos",price:"$2,900",label:"Programa de lealtad · implementación",note:"Mensualidad del programa de lealtad: $490 MXN al mes, o $4,900 MXN al año (2 meses gratis). Contrato mínimo de 12 meses."},
     manual:{name:"Manual de procedimientos + automatización",price:"desde $7,900",label:"Manual de procedimientos + automatización · según alcance"},
     arranque:{name:"Kit de arranque para emprendedores",price:"$9,900",label:"Kit de arranque para emprendedores · pago único"},
     nose:{name:"asesoría para elegir paquete",price:"—",label:"Te asesoramos sin costo"}
   };
+  var CODIGO={portal:"$26,900",sistema:"desde $37,900",crm:"desde $31,900",clases:"desde $31,900",academia:"desde $59,900"};
+  var MODO={adm:{n:"Requiere mantenimiento (desde $990/mes) para seguir en línea. Si cancelas, te llevas tu dominio, tus datos y tu contenido.",l:"Modalidad: Administrado por Hana (si cancelo me llevo dominio, datos y contenido; el código es de Hana)."},
+    cod:{n:"Incluye una copia del código con licencia para usarla y modificarla en tu negocio. La propiedad sigue siendo de Hana y no se puede revender. El mantenimiento es opcional.",l:"Modalidad: Con código incluido (copia con licencia de uso para mi negocio; la propiedad es de Hana)."}};
+  var plan={}, base={}; Object.keys(CODIGO).forEach(function(k){base[k]=packs[k].price; plan[k]="adm"});
+  function setPlan(k,m){
+    plan[k]=m; packs[k].price=m==="cod"?CODIGO[k]:base[k];
+    document.querySelectorAll('.pl[data-plan="'+k+'"]').forEach(function(pl){
+      paintPlan(pl,m); var c=pl.closest('.pack'), pr=c.querySelector('.price'), op=c.querySelector('.pl-op');
+      pr.firstChild.nodeValue=packs[k].price+' '; if(op) op.textContent=m==="cod"?"Opcional: mantenimiento":"+ Mantenimiento";
+    });
+  }
+  function paintPlan(pl,m){
+    pl.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-m')===m)});
+    pl.nextElementSibling.textContent=MODO[m].n;
+  }
+  document.querySelectorAll('.pl button').forEach(function(b){b.addEventListener('click',function(){
+    var k=b.parentNode.getAttribute('data-plan'); setPlan(k==='brief'?packSel.value:k,b.getAttribute('data-m')); render();
+  })});
   var maints={
     "basico-mensual":{label:"Mantenimiento Básico · mensual",price:"$990/mes",line:"Mantenimiento: Básico mensual ($990 MXN al mes)."},
     "basico-anual":{label:"Mantenimiento Básico · anual · 2 meses gratis",price:"$9,900/año",line:"Mantenimiento: Básico anual ($9,900 MXN al año, 2 meses gratis; ahorro $1,980)."},
@@ -2201,7 +2238,8 @@ lealtad:{name:"Programa de lealtad con sellos",price:"$2,900",label:"Programa de
   maintSel.addEventListener('change',render);
 
   function render(){
-    var p=packs[packSel.value];
+    var p=packs[packSel.value], pm=plan[packSel.value], bp=document.getElementById('bwPlan');
+    bp.hidden=!pm; if(pm) paintPlan(bp.querySelector('.pl'),pm);
     estPrice.textContent=p.price;
     estLabel.textContent=p.label;
     var m=(packSel.value==='tarjeta'||packSel.value==='identidad'||packSel.value==='lealtad'||packSel.value==='agenda')?null:maints[maintSel.value];
@@ -2215,6 +2253,7 @@ lealtad:{name:"Programa de lealtad con sellos",price:"$2,900",label:"Programa de
     var lines=["Hola, Hana Sistemas. Quiero cotizar un sistema para mi negocio."];
     if(biz.value.trim()) lines.push("Negocio: "+biz.value.trim());
     lines.push("Paquete de interés: "+p.name+(p.price.indexOf("$")>-1?" ("+p.price+" MXN)":(p.price==="a cotizar"?" (a cotizar según alcance)":"")));
+    if(pm) lines.push(MODO[pm].l);
     if(p.note) lines.push(p.note);
     if(m) lines.push(m.line);
     if(fns.length) lines.push("Necesito operar: "+fns.join(", ")+".");
