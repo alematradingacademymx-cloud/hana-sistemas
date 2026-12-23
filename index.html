@@ -1133,6 +1133,44 @@ html{scroll-padding-top:84px;scroll-behavior:auto}
 }
 body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:none}
 @media(max-width:385px){.simx .sim-form .theme-row{gap:7px}.simx .sim-form .theme-row button,.simx .sim-pick{width:36px;height:36px}}
+
+/* ===== Menos texto y mejor acomodo ===== */
+.tj-head{text-align:center;max-width:680px;margin:0 auto 22px}
+.tj-head h2{font-family:Archivo,sans-serif;font-size:clamp(28px,4vw,42px);font-weight:900;line-height:1.08;margin:0 0 10px;color:#172e26;text-wrap:balance}
+.tj-head p{margin:0;color:var(--muted);font-size:16.5px;line-height:1.55;text-wrap:balance}
+.sec-tarjeta .wide-grid{grid-template-columns:minmax(0,1fr)!important}
+.simx.tri{border-left:0;border-top:0;padding:26px 34px}
+.simx .ml-body{grid-template-columns:repeat(6,minmax(0,1fr))}
+.simx .ml-body>.ml-btn:not(.primary){grid-column:span 2;min-height:76px;padding:8px 3px;font-size:11.5px;line-height:1.2}
+.ps-cap{display:none}
+@media(min-width:981px){
+  .simx.tri{display:grid;grid-template-columns:minmax(0,1fr) auto 214px;column-gap:40px;align-items:center}
+  .simx.tri .sim-grid{display:contents}
+  .simx.tri .sim-form{padding:0;align-self:center;min-height:420px;grid-template-rows:auto 1fr auto}
+  .simx.tri .ps-step legend{font-size:clamp(24px,2.5vw,32px)}
+  .simx.tri .ps-phone{zoom:.9}
+  .simx.tri .sim-qr{flex-direction:column;flex-wrap:nowrap;border-top:0;border-left:1px solid rgba(255,255,255,.1);padding:6px 0 6px 30px;gap:18px}
+  .simx.tri .sim-qr-text{flex:none}
+  .simx.tri .sim-qr .scan-steps{flex-direction:column;align-items:flex-start;gap:9px;margin:0}
+  .simx.tri .sim-qr .scan-steps i,.simx.tri .sim-qr .demo-cap{display:none}
+  .simx.tri .ps-cap{display:block;grid-column:1/-1;margin:18px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);text-align:center;font-size:13.5px;line-height:1.5;color:#a9b5b0}
+}
+.tj-info{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px 56px;align-items:start;margin-top:30px}
+.tj-price .price{font-family:Archivo,sans-serif;font-weight:900;font-size:44px;line-height:1;color:#7a4c00}
+.tj-price .price small{font:700 14.5px Manrope,sans-serif;color:var(--muted)}
+.tj-price p{margin:8px 0 16px;color:var(--muted);font-size:15.5px}.tj-price p b{color:#172e26}
+.tj-price .btn-gold{width:100%}.tj-price .btn-link{margin-top:4px;text-align:left}
+.tj-faq details{margin:0}
+.tj-faq ul{margin:0 0 10px;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 20px;color:var(--muted);font-size:15.5px}
+.tj-faq li::before{content:"✓";color:#0b7a4b;font-weight:900;margin-right:9px}
+.tj-faq details p{margin:0 0 14px;color:var(--muted);font-size:15.5px;line-height:1.6;max-width:640px}
+@media(min-width:900px){
+  :is(#portafolio,#paquetes,#logistica,#proceso,#brief) .sec-head{display:block!important;max-width:820px!important;margin-bottom:24px!important}
+  :is(#portafolio,#paquetes,#logistica,#proceso,#brief) .sec-head>p{max-width:640px;font-size:17px;line-height:1.55}
+}
+.sec-head h2{text-wrap:balance}
+@media(max-width:760px){.tj-info{grid-template-columns:minmax(0,1fr)}.tj-faq ul{grid-template-columns:minmax(0,1fr)}.simx.tri{padding:16px 14px}.tj-head{margin-bottom:16px}}
+@media(max-width:640px){.opera .wrap{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}.opera .op{grid-column:auto!important;display:block!important;padding:14px!important;margin:0!important}.opera .op .ic{margin-bottom:9px}.opera .op b{display:block}.opera .op>span:last-child{font-size:13px;line-height:1.4}}
 </style>
 </head>
 <body>
@@ -1207,39 +1245,12 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
     <!-- TARJETA -->
     <section id="tarjeta" class="sec-tarjeta">
       <div class="wrap">
+        <div class="tj-head"><h2>Tu tarjeta digital con QR</h2><p>Tu cliente la escanea, conoce tu negocio y guarda tu número con un toque. Pruébala con tus datos: es solo una vista previa, no guardamos nada.</p></div>
         <div class="tabs" role="tablist" aria-label="Tarjeta digital"><button type="button" role="tab" id="tab-prueba" aria-controls="tj-prueba" aria-selected="true">Pruébala</button><button type="button" role="tab" id="tab-real" aria-controls="tj-real" aria-selected="false" tabindex="-1">Ver una terminada</button></div>
         <div role="tabpanel" id="tj-prueba" aria-labelledby="tab-prueba">
         <article class="case wide" data-cat="herramienta">
           <div class="wide-grid">
-            <div class="case-body">
-              <div class="kind">Contacto inteligente · Puerta de entrada</div>
-              <h3>Tarjeta de presentación digital: tu mini landing con QR</h3>
-              <p>No es un QR que solo guarda un número y ya. Tu cliente lo escanea —en tu mostrador, en un cartel, en tu firma o en la pantalla de tu celular— y se le abre una <b style="color:var(--ink)">pequeña landing personalizable con tu información</b>: tu logo o foto, tu nombre, qué haces y tus servicios. Desde ahí guarda tu número con un toque, te escribe por WhatsApp o llega a tu ubicación, conociéndote primero.</p>
-              <ul class="mini-list">
-                <li>Tu logo, tus colores y tu foto</li>
-                <li>Nombre, giro y servicios</li>
-                <li>Botón «Guardar contacto»</li>
-                <li>WhatsApp, llamada y ubicación</li>
-                <li>Redes sociales y catálogo</li>
-                <li>QR listo para imprimir o compartir</li>
-              </ul>
-              <div class="result"><span>Lo que resuelve:</span> que te conozcan y te guarden en el teléfono en el momento en que te encuentran, sin tarjetas de papel que terminan en la basura. ¿Cambias de número o de dirección? Actualizas tu mini landing y el mismo QR sigue sirviendo, sin reimprimir nada.</div>
-              <div class="ladder" aria-label="De la tarjeta digital a la landing completa">
-                <div class="rung on"><b>1 · Tarjeta digital · $990</b><span>Primer año · renovación $490/año · mini landing con tu info y guardar contacto</span></div>
-                <div class="rung"><b>2 · Landing que vende · $4,900</b><span>Catálogo, pagos, formulario y más funciones</span></div>
-                <div class="rung"><b>3 · Portal o sistema</b><span>Login, agenda, cobranza y operación completa</span></div>
-              </div>
-              <p style="margin-top:14px"><b style="color:var(--ink)">$990 MXN el primer año</b> — mini landing, QR, hospedaje y tu dirección web incluidos — y <b style="color:var(--ink)">renovación de $490 MXN al año</b>, porque tu tarjeta vive en línea: cubre el hospedaje, los cambios de tus datos (nuevo número, nueva foto) y que tu QR siga activo. Si un año no renuevas, tu tarjeta se pausa y revive en cuanto pagues; tu QR impreso nunca cambia. ¿Quieres tu propio dominio? Se cotiza aparte. Y si después quieres más funciones, subes a la landing completa y tu mismo QR puede apuntar a ella.</p>
-              <div class="go-row">
-                <button class="btn btn-ghost btn-sm go" type="button" data-select-chip="Tarjeta digital (mini landing con QR)">Quiero mi tarjeta digital</button>
-                <a class="btn btn-link go" href="#paquetes" data-open-tab="tab-web">Quiero más funciones: ver la landing</a>
-              </div>
-            </div>
-            <div class="card-demo-wrap sim simx">
-              <div class="sim-head">
-                <h3>Prueba cómo se vería tu tarjeta</h3>
-                <p>Escribe tus datos y mírala en vivo en el celular. Es solo una vista previa: no guardamos nada.</p>
-              </div>
+            <div class="card-demo-wrap sim simx tri">
               <div class="sim-grid">
                 <form class="sim-form" id="simForm" autocomplete="off" onsubmit="return false">
                   <div class="ps-top"><span id="psCount" aria-live="polite">Paso 1 de 3</span><div class="ps-bar" role="progressbar" aria-label="Avance de tu tarjeta" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1"><i></i></div></div>
@@ -1311,6 +1322,7 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
                   <p class="demo-cap">Demostración con los datos de Hana Sistemas. La tuya llevaría tu logo, tus colores, tu WhatsApp y tus enlaces, y su QR abriría tu mini landing personalizada.</p>
                 </div>
               </div>
+              <p class="ps-cap">Demostración con los datos de Hana Sistemas. La tuya llevaría tu logo, tus colores, tu WhatsApp y tus enlaces, y su QR abriría tu mini landing personalizada.</p>
               <dialog class="sim-dialog" id="simDialog" aria-labelledby="simDlgTitle">
                 <h3 id="simDlgTitle">¡Tu tarjeta está lista para hacerse realidad!</h3>
                 <p>Envíanos tu diseño por WhatsApp y un asesor te la activa: <b>$990 MXN el primer año</b>, con mini landing, QR, hospedaje y tu dirección web incluidos.</p>
@@ -1331,6 +1343,19 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
             </div>
           </div>
         </article>
+        <div class="tj-info">
+          <div class="tj-price">
+            <div class="price">$990 <small>MXN · primer año</small></div>
+            <p>Renovación: <b>$490 MXN al año</b></p>
+            <button class="btn btn-gold" type="button" data-select-chip="Tarjeta digital (mini landing con QR)">Quiero mi tarjeta digital</button>
+            <a class="btn btn-link go" href="#paquetes" data-open-tab="tab-web">Quiero más funciones: ver la landing</a>
+          </div>
+          <div class="tj-faq">
+            <details><summary>Qué incluye</summary><ul><li>Tu logo, tus colores y tu foto</li><li>Nombre, giro y servicios</li><li>Botón «Guardar contacto»</li><li>WhatsApp, llamada y ubicación</li><li>Redes sociales y catálogo</li><li>QR listo para imprimir o compartir</li></ul><p>El primer año incluye mini landing, QR, hospedaje y tu dirección web.</p></details>
+            <details><summary>Cómo funciona la renovación</summary><p>Son $490 MXN al año: cubre el hospedaje, los cambios de tus datos (nuevo número, nueva foto) y que tu QR siga activo. Si un año no renuevas, tu tarjeta se pausa y revive en cuanto pagues. Tu QR impreso nunca cambia.</p></details>
+            <details><summary>¿Puedo usar mi propio dominio o crecer después?</summary><p>Sí. El dominio propio se cotiza aparte. Y si después quieres más funciones, subes a la landing completa y tu mismo QR puede apuntar a ella.</p></details>
+          </div>
+        </div>
         </div>
         <div role="tabpanel" id="tj-real" aria-labelledby="tab-real" hidden>
         <div class="real-box">
@@ -1356,7 +1381,7 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
       <div class="wrap">
       <div class="growth">
         <h2>Empieza con tu tarjeta, <span class="gold">crece hasta tu sistema completo</span></h2>
-        <p>La tarjeta digital es la puerta de entrada: el primer paso de un independiente que ya quiere gestionar su negocio con orden. Cada paso siguiente se suma sobre el anterior, sin empezar de cero y sin cambiar tu QR.</p>
+        <p>Cada paso se suma al anterior, sin empezar de cero y sin cambiar tu QR.</p>
         <div class="growth-steps" aria-label="Ruta de crecimiento: de la tarjeta digital al sistema completo">
           <div class="gstep first"><b>1 · Tarjeta digital · $990</b><span>Mini landing con QR: te conocen y guardan tu número</span></div>
           <div class="garrow" aria-hidden="true">→</div>
@@ -1383,7 +1408,7 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
       <div class="sec-head">
         <div class="eyebrow">Portafolio</div>
         <h2>Sistemas reales, construidos por nosotros</h2>
-        <p>Este catálogo es una muestra de una trayectoria de más de 100 sistemas gestionados. Cada tarjeta es un tipo de sistema que construimos para tu negocio; la captura y el enlace muestran un ejemplo real ya operando. Lo que tiene dominio propio se enlaza en vivo: entra y míralo funcionando. Lo privado o en piloto se muestra en captura real, sin enlace directo. También está el CRM de ventas operando, con los datos de los leads difuminados por privacidad. Y la tarjeta de presentación digital trae la demostración de la mini landing que se abre al escanear su QR. La imagen de nuestros clientes fue diseñada por nosotros, con procesos generados por personas de experiencia, sin usar IA.</p>
+        <p>Más de 100 sistemas gestionados. Algunos los puedes visitar en vivo; los privados se muestran en captura real.</p>
       </div>
 
     </div>
@@ -1684,7 +1709,7 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
 
         
       </div>
-      <p class="note">Las portadas de los sistemas son capturas reales de sistemas ya construidos. Las marcadas EN VIVO se pueden visitar tocando la imagen o el botón; las de CAPTURA REAL son sistemas privados o en piloto, por eso no llevan enlace directo. La tarjeta digital se muestra con una mini landing de ejemplo que puedes probar aquí mismo.</p>
+      <p class="note">Los marcados EN VIVO se pueden visitar. Los de CAPTURA REAL son privados o están en piloto, por eso no llevan enlace.</p>
       <div class="pf-fin"><button type="button" class="btn btn-ghost" id="pfLess" aria-controls="pfAll">− Ver menos</button></div>
       </div>
       <dialog class="sim-dialog pf-dialog" id="pfDialog"><button type="button" class="pf-close" id="pfClose" aria-label="Cerrar">×</button><div id="pfDetail"></div></dialog>
@@ -1698,8 +1723,8 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
       <div class="op"><span class="ic">▦</span><b>Panel</b><span>Administras altas, precios y datos desde un solo lugar</span></div>
       <div class="op"><span class="ic">✆</span><b>WhatsApp</b><span>Botón con mensaje listo y formularios que te llegan ahí</span></div>
       <div class="op"><span class="ic">▤</span><b>Inventario</b><span>Existencias, ventas y cierre del día sin libretas</span></div>
-      <div class="op"><span class="ic">◎</span><b>CRM de ventas</b><span>Pipeline de leads, asignación a vendedores, seguimiento, pagos y comisiones</span></div>
-      <div class="op"><span class="ic">≡</span><b>Procesos escritos</b><span>Manual de procedimientos, roles y automatizaciones de tu operación</span></div>
+      <div class="op"><span class="ic">◎</span><b>CRM de ventas</b><span>Leads, seguimiento, pagos y comisiones</span></div>
+      <div class="op"><span class="ic">≡</span><b>Procesos escritos</b><span>Manual, roles y automatizaciones</span></div>
     </div>
   </div>
     <section id="paquetes">
@@ -1707,7 +1732,7 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
       <div class="sec-head">
         <div class="eyebrow">Paquetes</div>
         <h2>Precios claros, alcance cerrado</h2>
-        <p>Sin sorpresas ni cambios infinitos. La mayoría empieza por la tarjeta digital de $990 y crece desde ahí; eliges tu paso, te mandamos la propuesta con precio fijo y arrancamos con el 50% de anticipo. Y el mantenimiento lo pagas como prefieras: mensual, o anual con 2 meses gratis.</p>
+        <p>Propuesta con precio fijo y arrancamos con el 50% de anticipo. El mantenimiento lo pagas mensual, o anual con 2 meses gratis.</p>
       </div>
       <div class="tabs" role="tablist" aria-label="Paquetes"><button type="button" role="tab" id="tab-inicio" aria-controls="pq-inicio" aria-selected="false" tabindex="-1">Para empezar</button><button type="button" role="tab" id="tab-web" aria-controls="pq-web" aria-selected="true">Página y portal</button><button type="button" role="tab" id="tab-extras" aria-controls="pq-extras" aria-selected="false" tabindex="-1">Mantenimiento y extras</button></div>
       <div role="tabpanel" id="pq-inicio" aria-labelledby="tab-inicio" hidden>
@@ -1715,7 +1740,7 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
         <div class="es-main">
           <div class="eyebrow">Puerta de entrada · Empieza aquí</div>
           <h3>Tarjeta de presentación digital con QR: tu primer paso</h3>
-          <p>Tu mini landing personalizable: quien escanea tu QR ve tu información y guarda tu número con un toque. El primer año incluye mini landing, QR, hospedaje y tu dirección web. La renovación anual cubre el hospedaje, los cambios de tus datos y que tu QR siga siempre activo. Y cuando crezcas a la landing, al CRM o al portal, tu mismo QR puede apuntar a tu sistema completo.</p>
+          <p>Quien escanea tu QR ve tu información y guarda tu número con un toque. El primer año incluye mini landing, QR, hospedaje y tu dirección web. La renovación cubre el hospedaje, los cambios de tus datos y que tu QR siga activo.</p>
         </div>
         <div class="es-price">
           <div class="price">$990 <small>MXN · primer año</small></div>
@@ -1727,7 +1752,7 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
         <div class="es-main">
           <div class="eyebrow">¿Todavía no tienes logo? · Diseño manual, sin IA</div>
           <h3>Logo e imagen de marca, diseñados a mano</h3>
-          <p>Si tu negocio aún no tiene logo ni imagen, también la creamos contigo — y ese es el plus: <b style="color:var(--ink)">sin inteligencia artificial y sin plantillas</b>. Usamos las mejores prácticas para crear y desarrollar una imagen seria y profesional, desde los procesos internos hasta el desarrollo de imagen. Manejamos procesos estrictos para darte el mejor proyecto: una muestra son los resultados con nuestros clientes actuales, incluido trabajo con clientes internacionales.</p>
+          <p>Si aún no tienes logo ni imagen, los creamos contigo: <b style="color:var(--ink)">sin inteligencia artificial y sin plantillas</b>.</p>
           <ul class="mini-list">
             <li>Procesos estrictos, de principio a fin</li>
             <li>Imagen seria y profesional para tu empresa</li>
@@ -1799,7 +1824,7 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
         <div class="maint-head">
           <div>
             <h3>Mantenimiento: mensual o anual</h3>
-            <p>Tu sistema se mantiene vivo sin que te preocupes por lo técnico. Elige el plan y cómo pagarlo: mes a mes, o el año completo en una sola exhibición.</p>
+            <p>Tu sistema se mantiene vivo sin que te preocupes por lo técnico.</p>
           </div>
           <span class="free-badge">Anual = 2 meses gratis</span>
         </div>
@@ -1879,16 +1904,16 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
       <div class="sec-head">
         <div class="eyebrow">Logística y desarrollo</div>
         <h2>No te entregamos una página. Te entregamos tu negocio operando.</h2>
-        <p>Además de construir la tecnología, diseñamos cómo opera tu negocio. El camino empieza con tu tarjeta digital y sigue en tres pasos: captas clientes, les das seguimiento sin que se te escape ninguno y operas con procesos que se repiten igual, lo haga quien lo haga. Por eso la creación de páginas es solo un plus dentro de un sistema completo.</p>
+        <p>Captas clientes, les das seguimiento y operas con procesos que se repiten igual, lo haga quien lo haga.</p>
       </div>
 
       <div class="stack" aria-label="Capta, vende y opera">
         <div class="stk"><div class="stk-in">
-        <div class="verb"><div class="vnum">01 · CAPTA</div><h3>Capta clientes</h3><p>Empiezas con tu tarjeta digital con QR ($990) y creces a la landing que vende y tu WhatsApp Business configurado. Es la puerta de entrada de todo el camino. ¿Aún no tienes logo ni imagen? La diseñamos a mano, sin IA, con las mejores prácticas y procesos estrictos.</p></div>
+        <div class="verb"><div class="vnum">01 · CAPTA</div><h3>Capta clientes</h3><p>Empiezas con tu tarjeta con QR ($990) y creces a la landing que vende y tu WhatsApp Business configurado.</p></div>
         <article class="pack" id="kit">
           <span class="tag alt">PARA EMPRENDER</span>
           <h3>Kit de arranque para emprendedores</h3>
-          <p class="for">Para quien va a abrir su negocio y quiere empezar operando con orden desde el primer cliente, no improvisando.</p>
+          <p class="for">Para abrir tu negocio con orden desde el primer cliente.</p>
           <div class="price">$9,900 <small>MXN · pago único</small></div>
           <details><summary>Qué incluye</summary>
           <ul>
@@ -1908,7 +1933,7 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
         <article class="pack hot">
           <span class="tag">CRM A LA MEDIDA</span>
           <h3>CRM de ventas y seguimiento</h3>
-          <p class="for">Para negocios que reciben leads por campañas, WhatsApp o recomendación y hoy les dan seguimiento en libretas, chats sueltos o de memoria.</p>
+          <p class="for">Para quien hoy da seguimiento en libretas, chats sueltos o de memoria.</p>
           <div class="price">desde $19,900 <small>MXN · pago único, sin renta por usuario</small></div>
           <details><summary>Qué incluye</summary>
           <ul>
@@ -1929,7 +1954,7 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
         <article class="pack">
           <span class="tag alt">LLAVE EN MANO</span>
           <h3>Academia en línea completa</h3>
-          <p class="for">Para coaches, academias y capacitadores que quieren vender cursos en línea sin armar cinco herramientas sueltas.</p>
+          <p class="for">Para vender cursos en línea sin armar cinco herramientas sueltas.</p>
           <div class="price">desde $39,900 <small>MXN</small></div>
           <details><summary>Qué incluye</summary>
           <ul>
@@ -1947,7 +1972,7 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
         <article class="pack">
           <span class="tag alt">ORDEN INTERNO</span>
           <h3>Manual de procedimientos + automatización</h3>
-          <p class="for">Para el negocio que ya opera, pero todo vive en la cabeza del dueño: si tú no estás, nada sale igual.</p>
+          <p class="for">Para el negocio donde todo vive en la cabeza del dueño.</p>
           <div class="price">desde $7,900 <small>MXN</small></div>
           <details><summary>Qué incluye</summary>
           <ul>
@@ -1963,7 +1988,7 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
         </article>
         </div></div>
       </div>
-      <p class="cert-line">Detrás de Hana hay una trayectoria de <b>más de 100 sistemas gestionados</b>: crear negocios desde cero, moldearlos y mejorar sus procesos —manuales de procedimientos, automatizaciones y sistemas completos, probados primero en nuestros propios proyectos—. La imagen de nuestros clientes también fue diseñada por nosotros, con procesos generados por personas de experiencia, sin usar IA.</p>
+      <p class="cert-line">Detrás de Hana hay <b>más de 100 sistemas gestionados</b>. La imagen de nuestros clientes también la diseñamos nosotros, con personas de experiencia y sin usar IA.</p>
     </div>
   </section>
 
@@ -1976,16 +2001,16 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
       <div class="sec-head">
         <div class="eyebrow">Proceso</div>
         <h2>Así trabajamos, sin sorpresas</h2>
-        <p>El mismo flujo con el que construimos nuestros propios sistemas: primero ves una página de prueba funcionando, después se publica.</p>
+        <p>Primero ves una página de prueba funcionando, después se publica.</p>
       </div>
       <div class="steps">
-        <div class="step"><div class="num">1</div><h3>Brief corto</h3><p>Nos cuentas qué necesitas y para qué. Si no sabes responder algo, lo llenamos juntos en una llamada de 30 minutos.</p></div>
-        <div class="step"><div class="num">2</div><h3>Propuesta cerrada</h3><p>Alcance por escrito y precio fijo: qué incluye y qué no. Con el 50% de anticipo arrancamos.</p></div>
-        <div class="step hot"><div class="num">3</div><h3>Página de prueba</h3><p>Ves tu sistema funcionando antes de que salga al público y pides tu ronda de cambios, en una sola lista.</p></div>
-        <div class="step"><div class="num">4</div><h3>Entrega y soporte</h3><p>Publicamos, te enseñamos a usarlo y el mantenimiento —mensual o anual, con 2 meses gratis— lo mantiene vivo y actualizado.</p></div>
+        <div class="step"><div class="num">1</div><h3>Brief corto</h3><p>Nos cuentas qué necesitas. Si algo no lo sabes, lo llenamos juntos en una llamada de 30 minutos.</p></div>
+        <div class="step"><div class="num">2</div><h3>Propuesta cerrada</h3><p>Alcance por escrito y precio fijo. Con el 50% de anticipo arrancamos.</p></div>
+        <div class="step hot"><div class="num">3</div><h3>Página de prueba</h3><p>Ves tu sistema antes de que salga al público y pides tu ronda de cambios, en una sola lista.</p></div>
+        <div class="step"><div class="num">4</div><h3>Entrega y soporte</h3><p>Publicamos, te enseñamos a usarlo y el mantenimiento lo mantiene vivo y actualizado.</p></div>
       </div>
       <div class="promise">
-        <div><b><span>✓</span> El dominio es tuyo</b><p>Se registra a tu nombre desde el día uno, con nosotros solo como contacto técnico para administrarlo. Es tu activo, no nuestro rehén.</p></div>
+        <div><b><span>✓</span> El dominio es tuyo</b><p>Se registra a tu nombre desde el día uno. Nosotros solo somos el contacto técnico.</p></div>
         <div><b><span>✓</span> Tus datos son tuyos</b><p>Si un día cancelas el mantenimiento, te entregamos tus datos y accesos. Sin candados.</p></div>
         <div><b><span>✓</span> Cambios con precio antes</b><p>Lo que no estaba en el alcance se cotiza antes de tocar código. Tú decides si va.</p></div>
       </div>
@@ -1998,7 +2023,7 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
       <div class="sec-head">
         <div class="eyebrow">Cotiza en 1 minuto</div>
         <h2>Arma tu brief y mándanoslo</h2>
-        <p>Elige paquete y funciones; te generamos el mensaje listo para enviar por WhatsApp. Con eso te regresamos la propuesta con precio cerrado.</p>
+        <p>Responde 3 pasos y te queda el mensaje listo para enviar por WhatsApp.</p>
       </div>
       <div class="bw" id="briefWizard">
         <div class="bw-top">
