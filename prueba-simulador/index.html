@@ -959,6 +959,38 @@ header{background:rgba(251,248,241,.98)}
 }
 @media(max-width:385px){.sp-sim .sim-form .theme-row{gap:8px}.sp-sim .sim-form .theme-row button,.sp-sim .sim-pick{width:38px;height:38px}}
 @media(prefers-reduced-motion:reduce){.btn-gold::after{display:none}.ps-bar i{transition:none}}
+
+/* ---- Tarjeta del simulador más llamativa: todo sale del color elegido ---- */
+.sp-sim .phone{--lit:color-mix(in srgb,var(--accent) 80%,#fff);--deep:color-mix(in srgb,var(--accent) 62%,#06110d);
+  border-color:color-mix(in srgb,var(--accent) 60%,transparent);box-shadow:0 34px 70px -30px rgba(0,0,0,.85),0 0 70px -14px color-mix(in srgb,var(--accent) 50%,transparent)}
+@supports(color:oklch(from red l c h)){.sp-sim .phone{--lit:oklch(from var(--accent) max(l,.82) min(c,.15) h);--deep:oklch(from var(--accent) clamp(.34,l,.62) c h)}}
+.sp-sim .ml-cover{isolation:isolate;padding:30px 16px 16px;background:#0b1a15}
+.sp-sim .ml-cover::before{content:"";position:absolute;z-index:-1;left:-30%;right:-30%;top:-40px;height:172px;
+  background:radial-gradient(130px 100px at 26% 34%,var(--deep),transparent 72%),radial-gradient(150px 110px at 76% 26%,var(--lit),transparent 70%),radial-gradient(150px 100px at 52% 60%,color-mix(in srgb,var(--deep) 75%,#0e6b4c),transparent 72%),var(--deep);
+  -webkit-mask:linear-gradient(#000 48%,transparent);mask:linear-gradient(#000 48%,transparent);animation:mlAura 11s ease-in-out infinite alternate}
+.sp-sim .ml-cover::after{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:120px;background:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px) 0 0/22px 22px;-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent)}
+@keyframes mlAura{from{transform:translateX(-9%) scale(1)}to{transform:translateX(9%) scale(1.12)}}
+@property --mlr{syntax:"<angle>";inherits:false;initial-value:0deg}
+.sp-sim .phone .ml-avatar,.sp-sim .phone.custom .ml-initials{width:88px;height:88px;border-radius:27px;border:4px solid transparent;margin-bottom:12px;
+  background:linear-gradient(160deg,#1b3a2f,#0a1813) padding-box,conic-gradient(from var(--mlr),var(--lit),#fff 12%,var(--lit) 26%,var(--deep) 52%,var(--lit) 78%,var(--lit)) border-box;
+  box-shadow:0 16px 30px -10px rgba(0,0,0,.75),0 0 34px -4px color-mix(in srgb,var(--accent) 65%,transparent);animation:mlRing 7s linear infinite}
+@keyframes mlRing{to{--mlr:360deg}}
+.sp-sim .ml-name{font-size:25px;line-height:1.08;color:#fff;overflow-wrap:anywhere}
+.sp-sim .ml-role{margin-top:5px;font-size:14px;color:var(--lit)}
+.sp-sim .ml-loc{color:#c3cdc9}
+.sp-sim .ml-body{background:radial-gradient(260px 200px at 50% 108%,color-mix(in srgb,var(--accent) 24%,transparent),transparent 72%),#0b1a15}
+.sp-sim .ml-services span{color:#fff;background:color-mix(in srgb,var(--accent) 17%,transparent);border-color:color-mix(in srgb,var(--lit) 48%,transparent)}
+.sp-sim .ml-btn.primary{position:relative;overflow:hidden;min-height:52px;font-size:15px;border-radius:17px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 82%,#fff),var(--accent));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--lit) 55%,transparent),0 14px 28px -12px var(--accent);margin-bottom:4px}
+.sp-sim #saveContactBtn::after{content:"";position:absolute;inset:0 auto 0 0;width:40%;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);transform:translateX(-160%) skewX(-18deg);animation:mlShine 5.5s ease-in-out 1.5s infinite}
+@keyframes mlShine{0%{transform:translateX(-160%) skewX(-18deg)}22%,100%{transform:translateX(340%) skewX(-18deg)}}
+.sp-sim .ml-btn:not(.primary){min-height:78px;gap:7px;border-radius:19px;color:#fff;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border-color:rgba(255,255,255,.13);transition:transform .2s,border-color .2s}
+.sp-sim .ml-btn:not(.primary):hover{transform:translateY(-2px);border-color:var(--lit)}
+.sp-sim .ml-ic{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 42%,transparent),color-mix(in srgb,var(--accent) 16%,transparent));border:1px solid color-mix(in srgb,var(--lit) 45%,transparent)}
+.sp-sim .ml-ic svg{width:19px;height:19px;stroke:var(--lit)}
+.sp-sim .ml-note{color:#a9b5b0}
+.sim-real-demo{margin:5px 0 0!important;font-size:12px!important;line-height:1.4;color:#b4bfba!important}
+@media(max-width:700px){.ps-phone:not(.full) .phone{height:338px}}
+@media(prefers-reduced-motion:reduce){.sp-sim .ml-cover::before,.sp-sim .phone .ml-avatar,.sp-sim .phone.custom .ml-initials,.sp-sim #saveContactBtn::after{animation:none}}
 </style>
 </head>
 <body>
@@ -1068,6 +1100,7 @@ header{background:rgba(251,248,241,.98)}
                 <div class="sim-real">
                   <a class="btn btn-ghost" href="../t/hana/" target="_blank" rel="noopener">Vista previa de una tarjeta real</a>
                   <p class="sim-real-note">Así se vería tu tarjeta con tu información</p>
+                  <p class="sim-real-demo">*Datos de Hana en visualización de tarjeta*</p>
                 </div>
                 <p class="sim-status" id="simStatus" role="status"></p>
                 <p class="legal-note">Al enviar tus datos aceptas nuestro <a href="../aviso-de-privacidad/">Aviso de Privacidad</a>. Usamos tu información solo para cotizarte, activar tu servicio y darte seguimiento. No vendemos tus datos. Puedes ejercer tus derechos ARCO poniéndote en contacto con nosotros.</p>
