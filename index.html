@@ -1173,6 +1173,38 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
 .bw-plan b{font-size:15px;color:#f3f6f5}.bw-plan .pl{margin-top:9px}.bw-plan .pl-n{min-height:0}
 @media(max-width:760px){.pl-n{min-height:0}}
 @media(max-width:640px){.hero-stats.dos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* videos */
+.vid{display:inline-flex;align-items:center;gap:14px;text-align:left;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vid-ph{position:relative;flex:none;display:block;width:62px;aspect-ratio:9/16;border-radius:14px;padding:3px;background:linear-gradient(160deg,#ffe28a,#8a6420 45%,#ffc63a);box-shadow:0 14px 28px -14px rgba(0,0,0,.6);transition:transform .25s ease}
+.vid-ph img{display:block;width:100%;height:100%;object-fit:cover;border-radius:11px;background:#0d1f19}
+.vid-play{position:absolute;inset:0;margin:auto;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#ffe28a,#ffc63a);color:#241a00;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.vid-play svg{width:54%;height:54%}
+.vid-tx b{display:block;font-weight:800;font-size:16px;line-height:1.25}
+.vid-tx small{display:block;font-size:13.5px;opacity:.78;margin-top:3px}
+.vid:hover .vid-ph{transform:translateY(-3px)}
+.vid-duo{display:flex;justify-content:center;align-items:flex-start;gap:44px;margin:4px 0 26px;color:#172e26}
+.vid.col{flex-direction:column;gap:10px;text-align:center}
+.vid.col .vid-ph{width:138px;border-radius:24px;padding:5px}
+.vid.col .vid-ph img{border-radius:19px}
+.vid.col .vid-play{width:54px;height:54px}
+.vid.col .vid-tx b{font-size:14.5px}
+@media(max-width:480px){.vid-duo{gap:26px}}
+.kit-band .vid{justify-self:start}
+@media(min-width:861px){
+  .kit-band{grid-template-columns:auto 1.5fr 1fr}
+  .vid.alto{flex-direction:column;gap:10px;text-align:center}
+  .vid.alto .vid-ph{width:138px;border-radius:24px;padding:5px}
+  .vid.alto .vid-ph img{border-radius:19px}
+  .vid.alto .vid-play{width:54px;height:54px}
+  .vid.alto .vid-tx b{font-size:14.5px}
+}
+@media(prefers-reduced-motion:reduce){.vid-ph{transition:none}.vid:hover .vid-ph{transform:none}}
+.vid-dlg{border:0;padding:0;background:none;margin:auto;max-width:none;max-height:none;overflow:visible}
+.vid-dlg::backdrop{background:rgba(6,18,13,.86);backdrop-filter:blur(6px)}
+.vid-box{position:relative;width:min(86vw,calc(84vh * .5625),462px);width:min(86vw,calc(84dvh * .5625),462px);padding:8px;border-radius:40px;background:linear-gradient(160deg,#ffe28a,#7d5a1c 40%,#ffc63a);box-shadow:0 40px 90px -20px #000}
+.vid-box video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:32px;background:#06120d}
+.vid-x{position:absolute;top:-14px;right:-14px;width:46px;height:46px;border-radius:50%;border:2px solid #ffd35c;background:#142f25;color:#fff;font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center;z-index:2}
+.vid-x:focus-visible,.vid:focus-visible{outline:3px solid #ffc63a;outline-offset:3px}
 </style>
 </head>
 <body>
@@ -1225,6 +1257,7 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
       <div class="wrap">
         <p class="kit-callout"><span class="kc-q">¿Eres emprendedor?</span> <span class="kc-a">¡Este paquete inicial es la mejor opción!</span><svg class="kc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5 13l7 7 7-7"/></svg></p>
         <div class="kit-band">
+          <button type="button" class="vid alto" data-video="/videos/emprendedores-kit.mp4" data-poster="/videos/emprendedores-kit.webp" aria-haspopup="dialog" aria-label="Ver video: el Kit de arranque para emprendedores"><span class="vid-ph"><img src="/videos/emprendedores-kit.webp" width="600" height="1066" alt="" loading="lazy" decoding="async"><i class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2z"/></svg></i></span><span class="vid-tx"><b>Mira el kit en acción</b><small>Video de 32 segundos</small></span></button>
           <div class="kb-text">
             <div class="eyebrow">Para emprender · Todo listo desde el día uno</div>
             <h2>Inicia con el Kit de arranque para emprendedores</h2>
@@ -1247,6 +1280,7 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
     <section id="tarjeta" class="sec-tarjeta">
       <div class="wrap">
         <div class="tj-head"><h2>Tu tarjeta digital con QR</h2><p>Tu cliente la escanea, conoce tu negocio y guarda tu número con un toque. Pruébala con tus datos: es solo una vista previa, no guardamos nada.</p></div>
+        <div class="vid-duo"><button type="button" class="vid col" data-video="/videos/tarjeta-digital.mp4" data-poster="/videos/tarjeta-digital.webp" aria-haspopup="dialog" aria-label="Ver video: cómo funciona la tarjeta digital"><span class="vid-ph"><img src="/videos/tarjeta-digital.webp" width="600" height="1066" alt="" loading="lazy" decoding="async"><i class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2z"/></svg></i></span><span class="vid-tx"><b>Tu tarjeta digital</b><small>Video de 27 segundos</small></span></button><button type="button" class="vid col" data-video="/videos/pymes-crm.mp4" data-poster="/videos/pymes-crm.webp" aria-haspopup="dialog" aria-label="Ver video: el CRM y el portal para tu negocio"><span class="vid-ph"><img src="/videos/pymes-crm.webp" width="600" height="1066" alt="" loading="lazy" decoding="async"><i class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2z"/></svg></i></span><span class="vid-tx"><b>CRM para tu PYME</b><small>Video de 32 segundos</small></span></button></div>
         <div class="tabs" role="tablist" aria-label="Tarjeta digital"><button type="button" role="tab" id="tab-prueba" aria-controls="tj-prueba" aria-selected="true">Pruébala</button><button type="button" role="tab" id="tab-real" aria-controls="tj-real" aria-selected="false" tabindex="-1">Ver una terminada</button></div>
         <div role="tabpanel" id="tj-prueba" aria-labelledby="tab-prueba">
         <article class="case wide" data-cat="herramienta">
@@ -2862,6 +2896,24 @@ if(hero&&!reduce){
   ids.forEach(function(i){document.getElementById(i).addEventListener('input',auto)});
   new MutationObserver(function(){row.style.setProperty('--gbc',ph.style.getPropertyValue('--accent')||'#ffd35c')}).observe(ph,{attributes:true,attributeFilter:['style']});
   auto();
+})();
+</script>
+<dialog class="vid-dlg" id="vidDlg" aria-label="Video"><div class="vid-box"><button type="button" class="vid-x" aria-label="Cerrar video">✕</button><video controls playsinline preload="none"></video></div></dialog>
+<script>
+(function(){
+  var d=document.getElementById('vidDlg'), v=d.querySelector('video'), from=null;
+  document.querySelectorAll('.vid').forEach(function(b){
+    b.addEventListener('click',function(){
+      from=b; v.poster=b.getAttribute('data-poster'); v.src=b.getAttribute('data-video'); d.setAttribute('aria-label',b.getAttribute('aria-label'));
+      if(d.showModal) d.showModal(); else d.setAttribute('open','');
+      var p=v.play(); if(p&&p.catch) p.catch(function(){});
+    });
+  });
+  function cerrar(){ if(d.close) d.close(); else {d.removeAttribute('open');fin();} }
+  function fin(){ v.pause(); v.removeAttribute('src'); v.load(); if(from) from.focus({preventScroll:true}); }
+  d.addEventListener('close',fin);
+  d.querySelector('.vid-x').addEventListener('click',cerrar);
+  d.addEventListener('click',function(e){ if(e.target===d) cerrar(); });
 })();
 </script>
 </body>
