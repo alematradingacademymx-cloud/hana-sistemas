@@ -1183,9 +1183,13 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
 .vid-tx b{display:block;font-weight:800;font-size:16px;line-height:1.25}
 .vid-tx small{display:block;font-size:13.5px;opacity:.78;margin-top:3px}
 .vid:hover .vid-ph{transform:translateY(-3px)}
-.vid.fila{background:#fff;border:1px solid rgba(23,46,38,.2);border-radius:20px;padding:9px 22px 9px 9px;color:#172e26}
-.vid-tj{text-align:center;margin:0 0 18px}
-.stk .vid{margin-top:20px}
+.vid-duo{display:flex;justify-content:center;align-items:flex-start;gap:44px;margin:4px 0 26px;color:#172e26}
+.vid.col{flex-direction:column;gap:10px;text-align:center}
+.vid.col .vid-ph{width:138px;border-radius:24px;padding:5px}
+.vid.col .vid-ph img{border-radius:19px}
+.vid.col .vid-play{width:54px;height:54px}
+.vid.col .vid-tx b{font-size:14.5px}
+@media(max-width:480px){.vid-duo{gap:26px}}
 .kit-band .vid{justify-self:start}
 @media(min-width:861px){
   .kit-band{grid-template-columns:auto 1.5fr 1fr}
@@ -1194,9 +1198,6 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
   .vid.alto .vid-ph img{border-radius:19px}
   .vid.alto .vid-play{width:54px;height:54px}
   .vid.alto .vid-tx b{font-size:14.5px}
-  .stk .vid.alto{flex-direction:row;text-align:left;gap:18px}
-  .stk .vid.alto .vid-ph{width:128px}
-  .stk .vid.alto .vid-tx b{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){.vid-ph{transition:none}.vid:hover .vid-ph{transform:none}}
 .vid-dlg{border:0;padding:0;background:none;margin:auto;max-width:none;max-height:none;overflow:visible}
@@ -1280,7 +1281,7 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
     <section id="tarjeta" class="sec-tarjeta">
       <div class="wrap">
         <div class="tj-head"><h2>Tu tarjeta digital con QR</h2><p>Tu cliente la escanea, conoce tu negocio y guarda tu número con un toque. Pruébala con tus datos: es solo una vista previa, no guardamos nada.</p></div>
-        <div class="vid-tj"><button type="button" class="vid fila" data-video="/videos/tarjeta-digital.mp4" data-poster="/videos/tarjeta-digital.webp" aria-haspopup="dialog" aria-label="Ver video: cómo funciona la tarjeta digital"><span class="vid-ph"><img src="/videos/tarjeta-digital.webp" width="600" height="1066" alt="" loading="lazy" decoding="async"><i class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2z"/></svg></i></span><span class="vid-tx"><b>Mira cómo funciona</b><small>Video de 27 segundos</small></span></button></div>
+        <div class="vid-duo"><button type="button" class="vid col" data-video="/videos/tarjeta-digital.mp4" data-poster="/videos/tarjeta-digital.webp" aria-haspopup="dialog" aria-label="Ver video: cómo funciona la tarjeta digital"><span class="vid-ph"><img src="/videos/tarjeta-digital.webp" width="600" height="1066" alt="" loading="lazy" decoding="async"><i class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2z"/></svg></i></span><span class="vid-tx"><b>Tu tarjeta digital</b><small>Video de 27 segundos</small></span></button><button type="button" class="vid col" data-video="/videos/pymes-crm.mp4" data-poster="/videos/pymes-crm.webp" aria-haspopup="dialog" aria-label="Ver video: el CRM y el portal para tu negocio"><span class="vid-ph"><img src="/videos/pymes-crm.webp" width="600" height="1066" alt="" loading="lazy" decoding="async"><i class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2z"/></svg></i></span><span class="vid-tx"><b>CRM para tu PYME</b><small>Video de 32 segundos</small></span></button></div>
         <div class="tabs" role="tablist" aria-label="Tarjeta digital"><button type="button" role="tab" id="tab-prueba" aria-controls="tj-prueba" aria-selected="true">Pruébala</button><button type="button" role="tab" id="tab-real" aria-controls="tj-real" aria-selected="false" tabindex="-1">Ver una terminada</button></div>
         <div role="tabpanel" id="tj-prueba" aria-labelledby="tab-prueba">
         <article class="case wide" data-cat="herramienta">
@@ -1936,7 +1937,7 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
         </article>
         </div></div>
         <div class="stk"><div class="stk-in">
-        <div class="verb"><div class="vnum">02 · VENDE</div><h3>Vende con orden</h3><p>CRM a la medida de tu proceso de venta: cada lead entra, se asigna, se sigue y se cobra, con recordatorios automáticos.</p><button type="button" class="vid alto" data-video="/videos/pymes-crm.mp4" data-poster="/videos/pymes-crm.webp" aria-haspopup="dialog" aria-label="Ver video: el CRM y el portal para tu negocio"><span class="vid-ph"><img src="/videos/pymes-crm.webp" width="600" height="1066" alt="" loading="lazy" decoding="async"><i class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2z"/></svg></i></span><span class="vid-tx"><b>Del papelito al orden</b><small>Video de 32 segundos</small></span></button></div>
+        <div class="verb"><div class="vnum">02 · VENDE</div><h3>Vende con orden</h3><p>CRM a la medida de tu proceso de venta: cada lead entra, se asigna, se sigue y se cobra, con recordatorios automáticos.</p></div>
         <article class="pack hot">
           <span class="tag">CRM A LA MEDIDA</span>
           <h3>CRM de ventas y seguimiento</h3>
