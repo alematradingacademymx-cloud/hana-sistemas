@@ -1206,10 +1206,11 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
 .vid-box video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:32px;background:#06120d}
 .vid-x{position:absolute;top:-14px;right:-14px;width:46px;height:46px;border-radius:50%;border:2px solid #ffd35c;background:#142f25;color:#fff;font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center;z-index:2}
 .vid-x:focus-visible,.vid:focus-visible{outline:3px solid #ffc63a;outline-offset:3px}
-/* video de bandas */
-.vid.bd{display:flex;width:100%;gap:20px;margin-top:18px;padding:16px 20px;border-radius:18px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04)}
-.vid.bd .vid-ph{width:112px;border-radius:20px;padding:4px}.vid.bd .vid-ph img{border-radius:16px}.vid.bd .vid-play{width:46px;height:46px}
-.vid.bd .vid-tx b{font-family:Archivo,Manrope,sans-serif;font-size:19px}.vid.bd .vid-tx small{font-size:14px}
+/* tres videos y salto a la tarjeta */
+.vid-cta{display:block;width:100%;margin-top:10px;white-space:normal}.vid-cta[hidden]{display:none}
+.con-cta .vid-box{width:min(86vw,calc((84vh - 66px) * .5625),462px);width:min(86vw,calc((84dvh - 66px) * .5625),462px)}
+@media(min-width:561px){.vid-duo.tres{gap:16px}.vid-duo.tres .vid{width:176px}}
+@media(max-width:560px){.vid-duo.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.vid-duo.tres .vid{width:100%}.vid-duo.tres .vid-ph{width:100%;max-width:138px;border-radius:20px;padding:4px}.vid-duo.tres .vid-ph img{border-radius:16px}.vid-duo.tres .vid-play{width:44px;height:44px}.vid-duo.tres .vid-tx small{font-size:12.5px}}
 /* EPK bandas */
 .epk{margin-top:18px;padding:18px;border:1px solid rgba(255,211,92,.35);border-radius:18px;background:rgba(255,211,92,.05)}
 .epk h4{font-family:Archivo,Manrope,sans-serif;font-size:19px;font-weight:800;line-height:1.25;margin:0 0 14px}
@@ -1355,7 +1356,7 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
     <section id="tarjeta" class="sec-tarjeta">
       <div class="wrap">
         <div class="tj-head"><h2>Tu tarjeta digital con QR</h2><p>Tu cliente la escanea, conoce tu negocio y guarda tu número con un toque. Pruébala con tus datos: es solo una vista previa, no guardamos nada.</p></div>
-        <div class="vid-duo"><button type="button" class="vid col" data-video="/videos/tarjeta-digital.mp4" data-poster="/videos/tarjeta-digital.webp" aria-haspopup="dialog" aria-label="Ver video: cómo funciona la tarjeta digital"><span class="vid-ph"><img src="/videos/tarjeta-digital.webp" width="600" height="1066" alt="" loading="lazy" decoding="async"><i class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2z"/></svg></i></span><span class="vid-tx"><b>Tu tarjeta digital</b><small>Video de 27 segundos</small></span></button><button type="button" class="vid col" data-video="/videos/pymes-crm.mp4" data-poster="/videos/pymes-crm.webp" aria-haspopup="dialog" aria-label="Ver video: el CRM y el portal para tu negocio"><span class="vid-ph"><img src="/videos/pymes-crm.webp" width="600" height="1066" alt="" loading="lazy" decoding="async"><i class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2z"/></svg></i></span><span class="vid-tx"><b>CRM para tu PYME</b><small>Video de 32 segundos</small></span></button></div>
+        <div class="vid-duo tres"><button type="button" class="vid col" data-video="/videos/tarjeta-digital.mp4" data-poster="/videos/tarjeta-digital.webp" aria-haspopup="dialog" aria-label="Ver video: cómo funciona la tarjeta digital"><span class="vid-ph"><img src="/videos/tarjeta-digital.webp" width="600" height="1066" alt="" loading="lazy" decoding="async"><i class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2z"/></svg></i></span><span class="vid-tx"><b>Tu tarjeta digital</b><small>Video de 27 segundos</small></span></button><button type="button" class="vid col" data-video="/videos/pymes-crm.mp4" data-poster="/videos/pymes-crm.webp" aria-haspopup="dialog" aria-label="Ver video: el CRM y el portal para tu negocio"><span class="vid-ph"><img src="/videos/pymes-crm.webp" width="600" height="1066" alt="" loading="lazy" decoding="async"><i class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2z"/></svg></i></span><span class="vid-tx"><b>CRM para tu PYME</b><small>Video de 32 segundos</small></span></button><button type="button" class="vid col" data-video="/videos/bandas-epk.mp4" data-poster="/videos/bandas-epk.webp" data-card="bandas" data-cta="Ver página y EPK para bandas" aria-haspopup="dialog" aria-label="Ver video: página web y EPK para tu banda"><span class="vid-ph"><img src="/videos/bandas-epk.webp" width="600" height="1066" alt="" loading="lazy" decoding="async"><i class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2z"/></svg></i></span><span class="vid-tx"><b>Web y EPK para bandas</b><small>Video de 35 segundos</small></span></button></div>
         <div class="tabs" role="tablist" aria-label="Tarjeta digital"><button type="button" role="tab" id="tab-prueba" aria-controls="tj-prueba" aria-selected="true">Pruébala</button><button type="button" role="tab" id="tab-real" aria-controls="tj-real" aria-selected="false" tabindex="-1">Ver una terminada</button></div>
         <div role="tabpanel" id="tj-prueba" aria-labelledby="tab-prueba">
         <article class="case wide" data-cat="herramienta">
@@ -1665,7 +1666,6 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
             <h3>Apps web y EPK para bandas y artistas</h3>
             <p>Reproductor nativo de canciones, fotos, códigos QR y smart links por sencillo hacia Spotify, Apple Music y más. Así se presenta hoy una banda con este sistema.</p>
             <div class="result"><span>Resultado:</span> escucha, mira y contrata desde un solo link o un QR en un cartel.</div>
-            <button type="button" class="vid bd" data-video="/videos/bandas-epk.mp4" data-poster="/videos/bandas-epk.webp" aria-haspopup="dialog" aria-label="Ver video: página web y EPK para tu banda"><span class="vid-ph"><img src="/videos/bandas-epk.webp" width="600" height="1066" alt="" loading="lazy" decoding="async"><i class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2z"/></svg></i></span><span class="vid-tx"><b>Mira cómo funciona</b><small>Tu página y tu EPK · Video de 35 segundos</small></span></button>
             <div class="epk">
               <h4>Tu EPK: todo lo que un foro necesita para contratarte</h4>
               <ul class="epk-shots"><li><img src="/portafolio/epk-portada.webp" width="520" height="1013" alt="Portada del EPK de una banda, con logo, frase y géneros" loading="lazy" decoding="async"></li><li><img src="/portafolio/epk-musica.webp" width="520" height="1013" alt="Sección de música del EPK, con portada del sencillo y enlaces a plataformas" loading="lazy" decoding="async"></li><li><img src="/portafolio/epk-fotos.webp" width="520" height="1013" alt="Sección de fotos oficiales del EPK, listas para descargar" loading="lazy" decoding="async"></li><li><img src="/portafolio/epk-rider.webp" width="520" height="1013" alt="Rider técnico del EPK, con plano del escenario" loading="lazy" decoding="async"></li></ul>
@@ -3011,19 +3011,28 @@ if(hero&&!reduce){
   auto();
 })();
 </script>
-<dialog class="vid-dlg" id="vidDlg" aria-label="Video"><div class="vid-box"><button type="button" class="vid-x" aria-label="Cerrar video">✕</button><video controls playsinline preload="none"></video></div></dialog>
+<dialog class="vid-dlg" id="vidDlg" aria-label="Video"><div class="vid-box"><button type="button" class="vid-x" aria-label="Cerrar video">✕</button><video controls playsinline preload="none"></video><button type="button" class="btn btn-gold vid-cta" id="vidCta" hidden></button></div></dialog>
 <script>
 (function(){
-  var d=document.getElementById('vidDlg'), v=d.querySelector('video'), from=null;
-  document.addEventListener('click',function(e){
-      var b=e.target.closest&&e.target.closest('.vid'); if(!b) return;
+  var d=document.getElementById('vidDlg'), v=d.querySelector('video'), cta=document.getElementById('vidCta'), from=null;
+  document.querySelectorAll('.vid').forEach(function(b){
+    b.addEventListener('click',function(){
       from=b; v.poster=b.getAttribute('data-poster'); v.src=b.getAttribute('data-video'); d.setAttribute('aria-label',b.getAttribute('aria-label'));
+      var c=b.getAttribute('data-card'); cta.hidden=!c; cta.textContent=c?b.getAttribute('data-cta')+' →':''; d.classList.toggle('con-cta',!!c);
       if(d.showModal) d.showModal(); else d.setAttribute('open','');
       var p=v.play(); if(p&&p.catch) p.catch(function(){});
+    });
   });
   function cerrar(){ if(d.close) d.close(); else {d.removeAttribute('open');fin();} }
   function fin(){ v.pause(); v.removeAttribute('src'); v.load(); if(from) from.focus({preventScroll:true}); }
   d.addEventListener('close',fin);
+  // el video de un servicio lleva a su tarjeta, con el botón o al terminar
+  function tarjeta(){
+    var c=from&&from.getAttribute('data-card'), t=c&&document.querySelector('.pf-tile[data-from="'+c+'"] button'); if(!t||!d.open) return;
+    if(document.fullscreenElement) document.exitFullscreen(); if(v.webkitDisplayingFullscreen&&v.webkitExitFullscreen) v.webkitExitFullscreen();
+    cerrar(); t.click();
+  }
+  cta.addEventListener('click',tarjeta); v.addEventListener('ended',tarjeta);
   d.querySelector('.vid-x').addEventListener('click',cerrar);
   d.addEventListener('click',function(e){ if(e.target===d) cerrar(); });
 })();
