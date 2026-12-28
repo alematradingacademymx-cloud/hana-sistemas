@@ -1205,6 +1205,18 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
 .vid-box video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:32px;background:#06120d}
 .vid-x{position:absolute;top:-14px;right:-14px;width:46px;height:46px;border-radius:50%;border:2px solid #ffd35c;background:#142f25;color:#fff;font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center;z-index:2}
 .vid-x:focus-visible,.vid:focus-visible{outline:3px solid #ffc63a;outline-offset:3px}
+/* EPK bandas */
+.epk{margin-top:18px;padding:18px;border:1px solid rgba(255,211,92,.35);border-radius:18px;background:rgba(255,211,92,.05)}
+.epk h4{font-family:Archivo,Manrope,sans-serif;font-size:19px;font-weight:800;line-height:1.25;margin:0 0 14px}
+.epk ul{list-style:none;margin:0;padding:0}
+.epk-shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.epk-shots img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:#0c0e0d}
+.epk .epk-list{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin-top:16px;font-size:14.5px}
+.epk-list li{position:relative;padding-left:22px}
+.epk-list li::before{content:"✓";position:absolute;left:0;color:#2ee06f;font-weight:900}
+.pf-dialog .case .epk-priv{margin-top:14px;font-size:14.5px}
+.epk-priv b{color:#ffd35c}
+@media(max-width:640px){.epk{padding:14px}.epk-shots{grid-template-columns:1fr 1fr;gap:10px}.epk .epk-list{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1474,7 +1486,7 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
           <li class="pf-tile" data-from="financiera"><div class="cover static"><img decoding="async" alt=""></div><h4>Servicios financieros dinámicos para trading</h4><button type="button" class="btn btn-ghost btn-sm" aria-haspopup="dialog" aria-label="Ver detalle: Servicios financieros dinámicos para trading">Ver detalle</button></li>
           <li class="pf-tile" data-from="graficas"><div class="cover static"><img decoding="async" alt=""></div><h4>Sistemas de análisis completos: gráficas, calculadoras y más</h4><button type="button" class="btn btn-ghost btn-sm" aria-haspopup="dialog" aria-label="Ver detalle: Sistemas de análisis completos: gráficas, calculadoras y más">Ver detalle</button></li>
           <li class="pf-tile" data-from="noticias"><div class="cover static"><img decoding="async" alt=""></div><h4>Portal de noticias y contenido para tu marca</h4><button type="button" class="btn btn-ghost btn-sm" aria-haspopup="dialog" aria-label="Ver detalle: Portal de noticias y contenido para tu marca">Ver detalle</button></li>
-          <li class="pf-tile" data-from="bandas"><div class="cover static"><img decoding="async" alt=""></div><h4>Apps web para bandas y artistas</h4><button type="button" class="btn btn-ghost btn-sm" aria-haspopup="dialog" aria-label="Ver detalle: Apps web para bandas y artistas">Ver detalle</button></li>
+          <li class="pf-tile" data-from="bandas"><div class="cover static"><img decoding="async" alt=""></div><h4>Apps web y EPK para bandas y artistas</h4><button type="button" class="btn btn-ghost btn-sm" aria-haspopup="dialog" aria-label="Ver detalle: Apps web y EPK para bandas y artistas">Ver detalle</button></li>
         </ul></div></div>
       </div>
       <!-- fuente de "Ver detalle": los 14 sistemas completos -->
@@ -1577,11 +1589,23 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
           </a>
           <div class="case-body">
             <div class="kind">Música y artistas</div>
-            <h3>Apps web para bandas y artistas</h3>
-            <p>Reproductor nativo de canciones, fotos, códigos QR, kit de contratación y smart links por sencillo hacia Spotify, Apple Music y más. Así se presenta hoy una banda con este sistema.</p>
+            <h3>Apps web y EPK para bandas y artistas</h3>
+            <p>Reproductor nativo de canciones, fotos, códigos QR y smart links por sencillo hacia Spotify, Apple Music y más. Así se presenta hoy una banda con este sistema.</p>
             <div class="result"><span>Resultado:</span> escucha, mira y contrata desde un solo link o un QR en un cartel.</div>
-            <div class="tags"><span>Smart links</span><span>QR</span><span>Reproductor</span></div>
+            <div class="epk">
+              <h4>Tu EPK: todo lo que un foro necesita para contratarte</h4>
+              <ul class="epk-shots"><li><img src="/portafolio/epk-portada.webp" width="520" height="1013" alt="Portada del EPK de una banda, con logo, frase y géneros" loading="lazy" decoding="async"></li><li><img src="/portafolio/epk-musica.webp" width="520" height="1013" alt="Sección de música del EPK, con portada del sencillo y enlaces a plataformas" loading="lazy" decoding="async"></li><li><img src="/portafolio/epk-fotos.webp" width="520" height="1013" alt="Sección de fotos oficiales del EPK, listas para descargar" loading="lazy" decoding="async"></li><li><img src="/portafolio/epk-rider.webp" width="520" height="1013" alt="Rider técnico del EPK, con plano del escenario" loading="lazy" decoding="async"></li></ul>
+              <ul class="epk-list">
+                <li>Historia de la banda y fotos de prensa para descargar</li>
+                <li>Sencillos con enlaces a todas las plataformas</li>
+                <li>Rider técnico, lista de canales y plano del escenario</li>
+                <li>Contacto directo para contratar y versión en PDF</li>
+              </ul>
+              <p class="epk-priv"><b>Tú eliges:</b> público, o con un enlace privado que no aparece en buscadores.</p>
+            </div>
+            <div class="tags"><span>EPK</span><span>Smart links</span><span>QR</span><span>Reproductor</span></div>
             <div class="go-row">
+              <a class="btn btn-gold btn-sm go" href="demos/epk/" target="_blank" rel="noopener">Ver un EPK de muestra ↗</a>
               <a class="btn btn-ghost btn-sm go" href="https://revolverrevolutionband.com/SEXO/" target="_blank" rel="noopener">Ver un smart link en vivo ↗</a>
               <a class="btn btn-ghost btn-sm go" href="https://revolverrevolutionband.com/" target="_blank" rel="noopener">Página de la banda ↗</a>
             </div>
