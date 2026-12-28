@@ -1217,6 +1217,63 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
 .pf-dialog .case .epk-priv{margin-top:14px;font-size:14.5px}
 .epk-priv b{color:#ffd35c}
 @media(max-width:640px){.epk{padding:14px}.epk-shots{grid-template-columns:1fr 1fr;gap:10px}.epk .epk-list{grid-template-columns:1fr}}
+/* Compra: precio y botón en el portafolio */
+.pf-tile h4{margin-bottom:6px}
+.pf-price{margin:auto 16px 10px;font-family:Archivo,Manrope,sans-serif;font-weight:900;font-size:19px;color:#ffd35c;line-height:1.2}
+.pf-price small{font-family:Manrope,sans-serif;font-size:12.5px;font-weight:700;color:var(--muted)}
+.pf-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 16px 16px}
+.pf-tile .pf-btns .btn{margin:0;align-self:stretch;padding-left:6px;padding-right:6px;font-size:14px;white-space:nowrap;justify-content:center}
+.buybar{position:sticky;bottom:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 22px;background:#0d2019;border-top:1px solid rgba(255,211,92,.4)}
+.buybar b{display:block;font-family:Archivo,sans-serif;font-weight:900;font-size:22px;color:#ffd35c;line-height:1.15}
+.buybar span{display:block;font-size:13px;color:#bcc4c1;margin-top:2px}
+.buybar .btn{flex:none}
+@media(max-width:640px){
+  .pf-price{margin:auto 11px 8px;font-size:16px}.pf-price small{font-size:11.5px}
+  .pf-btns{grid-template-columns:1fr;margin:0 11px 11px}.pf-btns .btn-gold{display:none}
+  .buybar{padding:11px 14px;gap:10px}.buybar b{font-size:18px}.buybar span{font-size:12px;line-height:1.35}
+}
+/* Mapa: de la tarjeta al sistema completo */
+.mp{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.mp ul{list-style:none;margin:0;padding:0}
+.mp-lv{position:relative;min-width:0}
+.mp-lv+.mp-lv::before{content:"";position:absolute;top:27px;left:-14px;width:14px;height:3px;background:rgba(255,255,255,.16);transition:background .4s}
+.mp-lv.is-on+.mp-lv.is-on::before{background:#ffd35c}
+.mp-h{width:100%;min-height:58px;display:flex;align-items:center;gap:11px;text-align:left;padding:8px 13px 8px 9px;border-radius:16px;border:1.5px solid rgba(255,255,255,.16);background:rgba(255,255,255,.03);color:#bcc4c1;font:inherit;cursor:pointer;transition:border-color .4s,background .4s,color .4s}
+.mp-h i{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:rgba(255,255,255,.09);font:900 17px Archivo,sans-serif;transition:background .4s,color .4s}
+.mp-h b{display:block;font-family:Archivo,sans-serif;font-size:15px;font-weight:800;line-height:1.2}
+.mp-h em{display:block;font-style:normal;font-size:13.5px;font-weight:700;margin-top:2px}
+.is-on .mp-h{border-color:rgba(255,211,92,.5);color:#fff}
+.is-on .mp-h i{background:#ffd35c;color:#241a00}
+.is-on .mp-h em{color:#ffd35c}
+.mp-h[aria-pressed=true]{border-color:#ffd35c;background:rgba(255,211,92,.13)}
+.mp-lv li{display:flex;align-items:center;gap:10px;margin-top:8px;padding:10px 12px;border-radius:12px;border:1px dashed rgba(255,255,255,.16);color:#9aa5a1;font-size:14px;font-weight:700;line-height:1.25;transition:color .4s,background .4s,border-color .4s}
+.mp-lv svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.is-on li{border:1px solid rgba(255,255,255,.12);background:rgba(46,224,111,.1);color:#fff}
+.is-on li svg{color:#2ee06f}
+.mp-extra{display:flex;align-items:center;gap:16px;margin-top:20px}
+.mp-extra>span{flex:none;font-weight:800;font-size:14.5px;color:#fff;max-width:120px;line-height:1.3}
+.mp-extra>div{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.mp-ad{position:relative;text-align:left;padding:10px 12px 10px 36px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:none;color:#fff;font:inherit;cursor:pointer;min-height:48px}
+.mp-ad::before{content:"+";position:absolute;left:12px;top:50%;transform:translateY(-50%);font:900 20px Archivo,sans-serif;color:#ffd35c}
+.mp-ad b{display:block;font-size:13.5px;line-height:1.2}.mp-ad small{font-size:12.5px;color:#bcc4c1}
+.mp-ad[aria-pressed=true]{border-color:#ffd35c;background:rgba(255,211,92,.13)}
+.mp-ad[aria-pressed=true]::before{content:"✓";font-size:16px}
+.mp-bar{display:flex;align-items:center;gap:22px;margin-top:20px;padding:16px 18px;border-radius:16px;background:#0d2019;border:1px solid rgba(255,211,92,.4)}
+.mp-bar>div{flex:1;min-width:0}
+.mp-bar b{display:block;font:900 19px Archivo,sans-serif;color:#fff}
+.mp-bar span{font-size:13.5px;color:#bcc4c1}
+.mp-bar strong{font:900 25px Archivo,sans-serif;color:#ffd35c;white-space:nowrap}
+.mp-bar strong small{font-size:13px}
+@media(max-width:980px){
+  .mp{grid-template-columns:1fr;gap:16px}
+  .mp-lv+.mp-lv::before{top:-16px;left:26px;width:3px;height:16px}
+  .mp-lv ul{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px}
+  .mp-lv li{margin:0;padding:8px 10px;font-size:13px;gap:8px}
+  .mp-extra{display:block}.mp-extra>span{display:block;max-width:none;margin-bottom:9px}
+  .mp-extra>div{grid-template-columns:1fr 1fr;gap:8px}
+}
+@media(max-width:640px){.mp-bar{display:grid;gap:10px}.mp-bar span{line-height:1.4;display:block;margin-top:3px}.mp-bar strong{font-size:24px}.mp-h em{white-space:nowrap;margin:0}.mp-h span{display:flex;flex:1;justify-content:space-between;gap:10px;align-items:center}}
+@media(prefers-reduced-motion:reduce){.mp *{transition:none!important}}
 </style>
 </head>
 <body>
@@ -1428,16 +1485,15 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
       <div class="wrap">
       <div class="growth">
         <h2>Empieza con tu tarjeta, <span class="gold">crece hasta tu sistema completo</span></h2>
-        <p>Cada paso se suma al anterior, sin empezar de cero y sin cambiar tu QR.</p>
-        <div class="growth-steps" aria-label="Ruta de crecimiento: de la tarjeta digital al sistema completo">
-          <div class="gstep first"><b>1 · Tarjeta digital · $990</b><span>Mini landing con QR: te conocen y guardan tu número</span></div>
-          <div class="garrow" aria-hidden="true">→</div>
-          <div class="gstep"><b>2 · Landing que vende · $4,900</b><span>Catálogo, pagos y formulario a tu WhatsApp</span></div>
-          <div class="garrow" aria-hidden="true">→</div>
-          <div class="gstep"><b>3 · CRM · desde $19,900</b><span>Pipeline de leads, seguimiento y comisiones</span></div>
-          <div class="garrow" aria-hidden="true">→</div>
-          <div class="gstep"><b>4 · Portal y procesos</b><span>Agenda, cobranza automática y manual de operación</span></div>
-        </div>
+        <p>Toca un nivel: lo que se ilumina es lo que incluye.</p>
+        <ol class="mp" id="mapa" data-n="4">
+          <li class="mp-lv is-on"><button type="button" class="mp-h" data-lv="1" aria-pressed="false"><i>1</i><span><b>Tarjeta digital</b><em>$990</em></span></button><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2z"/></svg>Tarjeta con QR</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/></svg>Guardar contacto</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>WhatsApp y llamada</li></ul></li>
+          <li class="mp-lv is-on"><button type="button" class="mp-h" data-lv="2" aria-pressed="false"><i>2</i><span><b>Landing que vende</b><em>$4,900</em></span></button><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 9h18"/></svg>Página a tu marca</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 10h18M7 15h4"/></svg>Link de pago</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/></svg>Formulario</li></ul></li>
+          <li class="mp-lv is-on"><button type="button" class="mp-h" data-lv="3" aria-pressed="false"><i>3</i><span><b>Portal de clientes</b><em>$14,900</em></span></button><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v9H5zM8 11V8a4 4 0 0 1 8 0v3"/></svg>Login de clientes</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z"/></svg>Panel de control</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Agenda o catálogo</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg>Cobranza automática</li></ul></li>
+          <li class="mp-lv is-on"><button type="button" class="mp-h" data-lv="4" aria-pressed="true"><i>4</i><span><b>Sistema completo</b><em>desde $24,900</em></span></button><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 7a4 4 0 0 1 5-4l-2 3 2 2 3-2a4 4 0 0 1-5 5L8 20l-4-4z"/></svg>Herramienta a tu medida</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 11 16.500 7M7.500 13l9 4"/></svg>Del registro al seguimiento</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="17" cy="9" r="3"/><path d="M2 19c1-4 3-5 6-5s5 1 6 5M15 14c4-.5 6 1 7 5"/></svg>Capacitación a tu equipo</li></ul></li>
+        </ol>
+        <div class="mp-extra"><span>Súmale solo lo que te falte</span><div><button type="button" class="mp-ad" aria-pressed="false" data-chip="CRM / pipeline de leads"><b>CRM de ventas</b><small>desde $29,300</small></button><button type="button" class="mp-ad" aria-pressed="false" data-chip="Manual de procedimientos"><b>Manual de procedimientos</b><small>desde $7,900</small></button><button type="button" class="mp-ad" aria-pressed="false" data-chip="Agenda de citas o clases"><b>Agenda con recordatorios</b><small>desde $2,900 + $490/mes</small></button><button type="button" class="mp-ad" aria-pressed="false" data-chip="Programa de lealtad con sellos"><b>Programa de lealtad</b><small>$2,900 + $490/mes</small></button></div></div>
+        <div class="mp-bar"><div aria-live="polite"><b id="mpName">Sistema completo</b><span id="mpNote">Entrega: 3 a 5 semanas · mantenimiento desde $990/mes</span></div><strong id="mpPrice">desde $24,900 <small>MXN</small></strong><button type="button" class="btn btn-gold" id="mpBuy" data-pack="sistema">Lo quiero</button></div>
       </div>
     </div>
     </section>
@@ -1464,29 +1520,29 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
       <div class="stack pf-stack" role="group" aria-label="Sistemas por tema">
         <div class="stk"><div class="stk-in"><h3><span>01 ·</span> Academias y enseñanza</h3>
         <ul class="pf-tiles">
-          <li class="pf-tile" data-from="academia"><div class="cover static"><img decoding="async" alt=""></div><h4>Estructura y logística para academias y cursos en línea</h4><button type="button" class="btn btn-ghost btn-sm" aria-haspopup="dialog" aria-label="Ver detalle: Estructura y logística para academias y cursos en línea">Ver detalle</button></li>
-          <li class="pf-tile" data-from="suite"><div class="cover static"><img decoding="async" alt=""></div><h4>Suite de enseñanza en vivo: pizarra interactiva y herramientas de tu materia</h4><button type="button" class="btn btn-ghost btn-sm" aria-haspopup="dialog" aria-label="Ver detalle: Suite de enseñanza en vivo: pizarra interactiva y herramientas de tu materia">Ver detalle</button></li>
-          <li class="pf-tile" data-from="clases"><div class="cover static"><img decoding="async" alt=""></div><h4>Suite de clases grabadas con avance por alumno</h4><button type="button" class="btn btn-ghost btn-sm" aria-haspopup="dialog" aria-label="Ver detalle: Suite de clases grabadas con avance por alumno">Ver detalle</button></li>
-          <li class="pf-tile" data-from="practica"><div class="cover static"><img decoding="async" alt=""></div><h4>App web de aprendizaje automatizado</h4><button type="button" class="btn btn-ghost btn-sm" aria-haspopup="dialog" aria-label="Ver detalle: App web de aprendizaje automatizado">Ver detalle</button></li>
+          <li class="pf-tile" data-from="academia" data-buy="academia" data-price="desde $39,900" data-note="Entrega por etapas · mantenimiento desde $990/mes"><div class="cover static"><img decoding="async" alt=""></div><h4>Estructura y logística para academias y cursos en línea</h4><p class="pf-price"><small>desde</small> $39,900 <small>MXN</small></p><div class="pf-btns"><button type="button" class="btn btn-ghost btn-sm" aria-haspopup="dialog" aria-label="Ver detalle: Estructura y logística para academias y cursos en línea">Ver detalle</button><button type="button" class="btn btn-gold btn-sm" data-pack="academia" data-ref="Estructura y logística para academias y cursos en línea" aria-label="Lo quiero: Estructura y logística para academias y cursos en línea">Lo quiero</button></div></li>
+          <li class="pf-tile" data-from="suite" data-buy="academia" data-price="desde $39,900" data-note="Incluida en la academia en línea completa"><div class="cover static"><img decoding="async" alt=""></div><h4>Suite de enseñanza en vivo: pizarra interactiva y herramientas de tu materia</h4><p class="pf-price"><small>desde</small> $39,900 <small>MXN</small></p><div class="pf-btns"><button type="button" class="btn btn-ghost btn-sm" aria-haspopup="dialog" aria-label="Ver detalle: Suite de enseñanza en vivo: pizarra interactiva y herramientas de tu materia">Ver detalle</button><button type="button" class="btn btn-gold btn-sm" data-pack="academia" data-ref="Suite de enseñanza en vivo: pizarra interactiva y herramientas de tu materia" aria-label="Lo quiero: Suite de enseñanza en vivo: pizarra interactiva y herramientas de tu materia">Lo quiero</button></div></li>
+          <li class="pf-tile" data-from="clases" data-buy="clases" data-price="desde $19,900" data-note="Mantenimiento desde $990/mes"><div class="cover static"><img decoding="async" alt=""></div><h4>Suite de clases grabadas con avance por alumno</h4><p class="pf-price"><small>desde</small> $19,900 <small>MXN</small></p><div class="pf-btns"><button type="button" class="btn btn-ghost btn-sm" aria-haspopup="dialog" aria-label="Ver detalle: Suite de clases grabadas con avance por alumno">Ver detalle</button><button type="button" class="btn btn-gold btn-sm" data-pack="clases" data-ref="Suite de clases grabadas con avance por alumno" aria-label="Lo quiero: Suite de clases grabadas con avance por alumno">Lo quiero</button></div></li>
+          <li class="pf-tile" data-from="practica" data-buy="sistema" data-price="desde $24,900" data-note="Entrega: 3 a 5 semanas · mantenimiento desde $990/mes"><div class="cover static"><img decoding="async" alt=""></div><h4>App web de aprendizaje automatizado</h4><p class="pf-price"><small>desde</small> $24,900 <small>MXN</small></p><div class="pf-btns"><button type="button" class="btn btn-ghost btn-sm" aria-haspopup="dialog" aria-label="Ver detalle: App web de aprendizaje automatizado">Ver detalle</button><button type="button" class="btn btn-gold btn-sm" data-pack="sistema" data-ref="App web de aprendizaje automatizado" aria-label="Lo quiero: App web de aprendizaje automatizado">Lo quiero</button></div></li>
         </ul></div></div>
         <div class="stk"><div class="stk-in"><h3><span>02 ·</span> Ventas y clientes</h3>
         <ul class="pf-tiles tres">
-          <li class="pf-tile" data-from="crm"><div class="cover static"><img decoding="async" alt=""></div><h4>CRM de ventas con pipeline, asignación y comisiones</h4><button type="button" class="btn btn-ghost btn-sm" aria-haspopup="dialog" aria-label="Ver detalle: CRM de ventas con pipeline, asignación y comisiones">Ver detalle</button></li>
-          <li class="pf-tile" data-from="agenda"><div class="cover static"><img decoding="async" alt=""></div><h4>Agenda en línea</h4><button type="button" class="btn btn-ghost btn-sm" aria-haspopup="dialog" aria-label="Ver detalle: Agenda en línea">Ver detalle</button></li>
-          <li class="pf-tile" data-from="lealtad"><div class="cover static"><img decoding="async" alt=""></div><h4>Programa de lealtad con sellos</h4><button type="button" class="btn btn-ghost btn-sm" aria-haspopup="dialog" aria-label="Ver detalle: Programa de lealtad con sellos">Ver detalle</button></li>
+          <li class="pf-tile" data-from="crm" data-buy="crm" data-price="desde $29,300" data-note="Pago único, sin renta por usuario · mantenimiento desde $990/mes"><div class="cover static"><img decoding="async" alt=""></div><h4>CRM de ventas con pipeline, asignación y comisiones</h4><p class="pf-price"><small>desde</small> $29,300 <small>MXN</small></p><div class="pf-btns"><button type="button" class="btn btn-ghost btn-sm" aria-haspopup="dialog" aria-label="Ver detalle: CRM de ventas con pipeline, asignación y comisiones">Ver detalle</button><button type="button" class="btn btn-gold btn-sm" data-pack="crm" data-ref="CRM de ventas con pipeline, asignación y comisiones" aria-label="Lo quiero: CRM de ventas con pipeline, asignación y comisiones">Lo quiero</button></div></li>
+          <li class="pf-tile" data-from="agenda" data-buy="agenda" data-price="$4,900" data-note="+ $490 al mes · contrato mínimo de 12 meses"><div class="cover static"><img decoding="async" alt=""></div><h4>Agenda en línea</h4><p class="pf-price">$4,900 <small>+ $490/mes</small></p><div class="pf-btns"><button type="button" class="btn btn-ghost btn-sm" aria-haspopup="dialog" aria-label="Ver detalle: Agenda en línea">Ver detalle</button><button type="button" class="btn btn-gold btn-sm" data-pack="agenda" data-ref="Agenda en línea" aria-label="Lo quiero: Agenda en línea">Lo quiero</button></div></li>
+          <li class="pf-tile" data-from="lealtad" data-buy="lealtad" data-price="$2,900" data-note="+ $490 al mes · contrato mínimo de 12 meses"><div class="cover static"><img decoding="async" alt=""></div><h4>Programa de lealtad con sellos</h4><p class="pf-price">$2,900 <small>+ $490/mes</small></p><div class="pf-btns"><button type="button" class="btn btn-ghost btn-sm" aria-haspopup="dialog" aria-label="Ver detalle: Programa de lealtad con sellos">Ver detalle</button><button type="button" class="btn btn-gold btn-sm" data-pack="lealtad" data-ref="Programa de lealtad con sellos" aria-label="Lo quiero: Programa de lealtad con sellos">Lo quiero</button></div></li>
         </ul></div></div>
         <div class="stk"><div class="stk-in"><h3><span>03 ·</span> Operación del negocio</h3>
         <ul class="pf-tiles tres">
-          <li class="pf-tile" data-from="pos"><div class="cover static"><img decoding="async" alt=""></div><h4>Sistema de punto de venta e inventarios</h4><button type="button" class="btn btn-ghost btn-sm" aria-haspopup="dialog" aria-label="Ver detalle: Sistema de punto de venta e inventarios">Ver detalle</button></li>
-          <li class="pf-tile" data-from="pedidos"><div class="cover static"><img decoding="async" alt=""></div><h4>Sistema de pedidos y despacho de servicios</h4><button type="button" class="btn btn-ghost btn-sm" aria-haspopup="dialog" aria-label="Ver detalle: Sistema de pedidos y despacho de servicios">Ver detalle</button></li>
-          <li class="pf-tile" data-from="finanzas"><div class="cover static"><img decoding="async" alt=""></div><h4>App web para administrar cuentas, ingresos y gastos</h4><button type="button" class="btn btn-ghost btn-sm" aria-haspopup="dialog" aria-label="Ver detalle: App web para administrar cuentas, ingresos y gastos">Ver detalle</button></li>
+          <li class="pf-tile" data-from="pos" data-buy="sistema" data-price="desde $24,900" data-note="Entrega: 3 a 5 semanas · mantenimiento desde $990/mes"><div class="cover static"><img decoding="async" alt=""></div><h4>Sistema de punto de venta e inventarios</h4><p class="pf-price"><small>desde</small> $24,900 <small>MXN</small></p><div class="pf-btns"><button type="button" class="btn btn-ghost btn-sm" aria-haspopup="dialog" aria-label="Ver detalle: Sistema de punto de venta e inventarios">Ver detalle</button><button type="button" class="btn btn-gold btn-sm" data-pack="sistema" data-ref="Sistema de punto de venta e inventarios" aria-label="Lo quiero: Sistema de punto de venta e inventarios">Lo quiero</button></div></li>
+          <li class="pf-tile" data-from="pedidos" data-buy="sistema" data-price="desde $24,900" data-note="Entrega: 3 a 5 semanas · mantenimiento desde $990/mes"><div class="cover static"><img decoding="async" alt=""></div><h4>Sistema de pedidos y despacho de servicios</h4><p class="pf-price"><small>desde</small> $24,900 <small>MXN</small></p><div class="pf-btns"><button type="button" class="btn btn-ghost btn-sm" aria-haspopup="dialog" aria-label="Ver detalle: Sistema de pedidos y despacho de servicios">Ver detalle</button><button type="button" class="btn btn-gold btn-sm" data-pack="sistema" data-ref="Sistema de pedidos y despacho de servicios" aria-label="Lo quiero: Sistema de pedidos y despacho de servicios">Lo quiero</button></div></li>
+          <li class="pf-tile" data-from="finanzas" data-buy="sistema" data-price="desde $24,900" data-note="Entrega: 3 a 5 semanas · mantenimiento desde $990/mes"><div class="cover static"><img decoding="async" alt=""></div><h4>App web para administrar cuentas, ingresos y gastos</h4><p class="pf-price"><small>desde</small> $24,900 <small>MXN</small></p><div class="pf-btns"><button type="button" class="btn btn-ghost btn-sm" aria-haspopup="dialog" aria-label="Ver detalle: App web para administrar cuentas, ingresos y gastos">Ver detalle</button><button type="button" class="btn btn-gold btn-sm" data-pack="sistema" data-ref="App web para administrar cuentas, ingresos y gastos" aria-label="Lo quiero: App web para administrar cuentas, ingresos y gastos">Lo quiero</button></div></li>
         </ul></div></div>
         <div class="stk"><div class="stk-in"><h3><span>04 ·</span> Plataformas y contenido</h3>
         <ul class="pf-tiles">
-          <li class="pf-tile" data-from="financiera"><div class="cover static"><img decoding="async" alt=""></div><h4>Servicios financieros dinámicos para trading</h4><button type="button" class="btn btn-ghost btn-sm" aria-haspopup="dialog" aria-label="Ver detalle: Servicios financieros dinámicos para trading">Ver detalle</button></li>
-          <li class="pf-tile" data-from="graficas"><div class="cover static"><img decoding="async" alt=""></div><h4>Sistemas de análisis completos: gráficas, calculadoras y más</h4><button type="button" class="btn btn-ghost btn-sm" aria-haspopup="dialog" aria-label="Ver detalle: Sistemas de análisis completos: gráficas, calculadoras y más">Ver detalle</button></li>
-          <li class="pf-tile" data-from="noticias"><div class="cover static"><img decoding="async" alt=""></div><h4>Portal de noticias y contenido para tu marca</h4><button type="button" class="btn btn-ghost btn-sm" aria-haspopup="dialog" aria-label="Ver detalle: Portal de noticias y contenido para tu marca">Ver detalle</button></li>
-          <li class="pf-tile" data-from="bandas"><div class="cover static"><img decoding="async" alt=""></div><h4>Apps web y EPK para bandas y artistas</h4><button type="button" class="btn btn-ghost btn-sm" aria-haspopup="dialog" aria-label="Ver detalle: Apps web y EPK para bandas y artistas">Ver detalle</button></li>
+          <li class="pf-tile" data-from="financiera" data-buy="trading" data-price="desde $59,900" data-note="Mantenimiento desde $1,990/mes · licencia de precios en vivo aparte"><div class="cover static"><img decoding="async" alt=""></div><h4>Servicios financieros dinámicos para trading</h4><p class="pf-price"><small>desde</small> $59,900 <small>MXN</small></p><div class="pf-btns"><button type="button" class="btn btn-ghost btn-sm" aria-haspopup="dialog" aria-label="Ver detalle: Servicios financieros dinámicos para trading">Ver detalle</button><button type="button" class="btn btn-gold btn-sm" data-pack="trading" data-ref="Servicios financieros dinámicos para trading" aria-label="Lo quiero: Servicios financieros dinámicos para trading">Lo quiero</button></div></li>
+          <li class="pf-tile" data-from="graficas" data-buy="sistema" data-price="desde $24,900" data-note="Entrega: 3 a 5 semanas · mantenimiento desde $990/mes"><div class="cover static"><img decoding="async" alt=""></div><h4>Sistemas de análisis completos: gráficas, calculadoras y más</h4><p class="pf-price"><small>desde</small> $24,900 <small>MXN</small></p><div class="pf-btns"><button type="button" class="btn btn-ghost btn-sm" aria-haspopup="dialog" aria-label="Ver detalle: Sistemas de análisis completos: gráficas, calculadoras y más">Ver detalle</button><button type="button" class="btn btn-gold btn-sm" data-pack="sistema" data-ref="Sistemas de análisis completos: gráficas, calculadoras y más" aria-label="Lo quiero: Sistemas de análisis completos: gráficas, calculadoras y más">Lo quiero</button></div></li>
+          <li class="pf-tile" data-from="noticias" data-buy="noticias" data-price="desde $14,900" data-note="Mantenimiento desde $990/mes"><div class="cover static"><img decoding="async" alt=""></div><h4>Portal de noticias y contenido para tu marca</h4><p class="pf-price"><small>desde</small> $14,900 <small>MXN</small></p><div class="pf-btns"><button type="button" class="btn btn-ghost btn-sm" aria-haspopup="dialog" aria-label="Ver detalle: Portal de noticias y contenido para tu marca">Ver detalle</button><button type="button" class="btn btn-gold btn-sm" data-pack="noticias" data-ref="Portal de noticias y contenido para tu marca" aria-label="Lo quiero: Portal de noticias y contenido para tu marca">Lo quiero</button></div></li>
+          <li class="pf-tile" data-from="bandas" data-buy="bandas" data-price="desde $9,900" data-note="Mantenimiento desde $990/mes"><div class="cover static"><img decoding="async" alt=""></div><h4>Apps web y EPK para bandas y artistas</h4><p class="pf-price"><small>desde</small> $9,900 <small>MXN</small></p><div class="pf-btns"><button type="button" class="btn btn-ghost btn-sm" aria-haspopup="dialog" aria-label="Ver detalle: Apps web y EPK para bandas y artistas">Ver detalle</button><button type="button" class="btn btn-gold btn-sm" data-pack="bandas" data-ref="Apps web y EPK para bandas y artistas" aria-label="Lo quiero: Apps web y EPK para bandas y artistas">Lo quiero</button></div></li>
         </ul></div></div>
       </div>
       <!-- fuente de "Ver detalle": los 14 sistemas completos -->
@@ -1514,8 +1570,19 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
           <div class="case-body">
             <div class="kind">Plataforma financiera</div>
             <h3>Servicios financieros dinámicos para trading</h3>
-            <p>Página web, portal de clientes con cuentas por niveles, terminal demostrativa, calculadoras, CRM de seguimiento y pagos en línea en un solo ecosistema: el sistema que construimos para plataformas de servicios financieros.</p>
+            <p>Página web, portal de clientes con cuentas por niveles, terminal demostrativa y pagos en línea en un solo ecosistema: el sistema que construimos para plataformas de servicios financieros.</p>
             <div class="result"><span>Resultado:</span> página, portal y terminal en un solo ecosistema.</div>
+            <div class="epk">
+              <h4>Lo que ya trae el portal</h4>
+              <ul class="epk-list" style="margin-top:0">
+                <li>Terminal con precios en vivo, stop loss y take profit</li>
+                <li>Fases de evaluación con meta y límite de operaciones</li>
+                <li>Tipos de cuenta, depósitos y solicitudes de retiro</li>
+                <li>Alta y verificación de clientes por fases</li>
+                <li>Roles: administrador, analista e inversionista</li>
+                <li>Monitoreo de cuentas e historial de operaciones</li>
+              </ul>
+            </div>
             <div class="tags"><span>Sistema completo</span><span>Terminal</span><span>Pagos</span></div>
             <a class="btn btn-ghost btn-sm go" href="https://attmacademy.com.mx/#nosotros" target="_blank" rel="noopener">Ver un ejemplo en vivo ↗</a>
             <div class="nolink" style="margin-top:12px">El portal de clientes es privado: aquí se muestra en captura, con permiso del cliente, sin enlace directo a su app.</div>
@@ -1605,7 +1672,7 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
             </div>
             <div class="tags"><span>EPK</span><span>Smart links</span><span>QR</span><span>Reproductor</span></div>
             <div class="go-row">
-              <a class="btn btn-gold btn-sm go" href="demos/epk/" target="_blank" rel="noopener">Ver un EPK de muestra ↗</a>
+              <a class="btn btn-ghost btn-sm go" href="demos/epk/" target="_blank" rel="noopener">Ver un EPK de muestra ↗</a>
               <a class="btn btn-ghost btn-sm go" href="https://revolverrevolutionband.com/SEXO/" target="_blank" rel="noopener">Ver un smart link en vivo ↗</a>
               <a class="btn btn-ghost btn-sm go" href="https://revolverrevolutionband.com/" target="_blank" rel="noopener">Página de la banda ↗</a>
             </div>
@@ -1741,7 +1808,7 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
       <p class="note">Los marcados EN VIVO se pueden visitar. Los de CAPTURA REAL son privados o están en piloto, por eso no llevan enlace.</p>
       
       </div>
-      <dialog class="sim-dialog pf-dialog" id="pfDialog"><button type="button" class="pf-close" id="pfClose" aria-label="Cerrar">×</button><div id="pfDetail"></div></dialog>
+      <dialog class="sim-dialog pf-dialog" id="pfDialog"><button type="button" class="pf-close" id="pfClose" aria-label="Cerrar">×</button><div id="pfDetail"></div><div class="buybar"><div><b id="pfBuyPrice"></b><span id="pfBuyNote"></span></div><button type="button" class="btn btn-gold" id="pfBuy" data-pack="nose">Lo quiero</button></div></dialog>
     </div>
   </section>
     <div class="opera" aria-label="Funciones que puede operar tu sistema">
@@ -1804,6 +1871,7 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
           <p class="for">Para negocios que necesitan presencia profesional que convierta visitas en mensajes y pagos.</p>
           <div class="price">$4,900 <small>MXN · pago único</small></div>
           <ul>
+            <li>Tarjeta digital con QR</li>
             <li>Página de una sección, diseño a tu marca</li>
             <li>Botón de WhatsApp con mensaje prellenado</li>
             <li>Link de pago en línea (Clip, Mercado Pago o Hotmart)</li>
@@ -1821,7 +1889,8 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
           <div class="price">$14,900 <small>MXN · pago único</small></div>
           <div class="pl" data-plan="portal" role="group" aria-label="Modalidad"><button type="button" data-m="adm" aria-pressed="true">Administrado</button><button type="button" data-m="cod" aria-pressed="false">Con código</button></div><p class="pl-n" aria-live="polite">Requiere mantenimiento (desde $990/mes) para seguir en línea. Si cancelas, te llevas tu dominio, tus datos y tu contenido.</p>
           <ul>
-            <li>Todo lo de la landing</li>
+            <li><b>Tarjeta digital</b> con QR</li>
+            <li><b>Landing completa:</b> página a tu marca, WhatsApp, link de pago y formulario</li>
             <li>Login de clientes con usuario y contraseña</li>
             <li>Panel para administrar tu negocio</li>
             <li>Agenda u horarios, o catálogo, según tu giro</li>
@@ -1839,7 +1908,9 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
           <div class="price">desde $24,900 <small>MXN</small></div>
           <div class="pl" data-plan="sistema" role="group" aria-label="Modalidad"><button type="button" data-m="adm" aria-pressed="true">Administrado</button><button type="button" data-m="cod" aria-pressed="false">Con código</button></div><p class="pl-n" aria-live="polite">Requiere mantenimiento (desde $990/mes) para seguir en línea. Si cancelas, te llevas tu dominio, tus datos y tu contenido.</p>
           <ul>
-            <li>Todo lo del portal de clientes</li>
+            <li><b>Tarjeta digital</b> con QR</li>
+            <li><b>Landing completa:</b> página a tu marca, WhatsApp, link de pago y formulario</li>
+            <li><b>Portal completo:</b> login de clientes, panel, agenda o catálogo y cobranza automática</li>
             <li>Herramienta a la medida de tu operación</li>
             <li>Flujos completos: registro → pago → acceso → seguimiento</li>
             <li>Capacitación para ti y tu equipo</li>
@@ -1965,7 +2036,7 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
           <span class="tag">CRM A LA MEDIDA</span>
           <h3>CRM de ventas y seguimiento</h3>
           <p class="for">Para quien hoy da seguimiento en libretas, chats sueltos o de memoria.</p>
-          <div class="price">desde $19,900 <small>MXN · pago único, sin renta por usuario</small></div>
+          <div class="price">desde $29,300 <small>MXN · pago único, sin renta por usuario</small></div>
           <div class="pl" data-plan="crm" role="group" aria-label="Modalidad"><button type="button" data-m="adm" aria-pressed="true">Administrado</button><button type="button" data-m="cod" aria-pressed="false">Con código</button></div><p class="pl-n" aria-live="polite">Requiere mantenimiento (desde $990/mes) para seguir en línea. Si cancelas, te llevas tu dominio, tus datos y tu contenido.</p>
           <details><summary>Qué incluye</summary>
           <ul>
@@ -2072,7 +2143,10 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
             <option value="landing">Landing que vende — $4,900 MXN</option>
             <option value="portal" selected>Portal de clientes — $14,900 MXN</option>
             <option value="sistema">Sistema completo — desde $24,900 MXN</option>
-            <option value="crm">CRM de ventas y seguimiento — desde $19,900 MXN</option>
+            <option value="trading">Plataforma de servicios de trading — desde $59,900 MXN</option>
+            <option value="noticias">Portal de noticias y contenido — desde $14,900 MXN</option>
+            <option value="bandas">App web y EPK para bandas y artistas — desde $9,900 MXN</option>
+            <option value="crm">CRM de ventas y seguimiento — desde $29,300 MXN</option>
             <option value="clases">Suite de clases grabadas — desde $19,900 MXN</option>
             <option value="lealtad">Programa de lealtad con sellos — $2,900 MXN + $490/mes</option>
             <option value="agenda">Agenda en línea — $4,900 MXN + $490/mes</option>
@@ -2193,7 +2267,7 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
         </details>
         <details>
           <summary>¿Qué es el CRM y en qué se diferencia de los famosos?</summary>
-          <p>Es tu sistema de ventas y seguimiento: los leads llegan desde tus campañas, tu landing y WhatsApp a un pipeline por etapas, se asignan a un vendedor, reciben recordatorios de seguimiento y cada pago y comisión queda registrado. Los CRM famosos cobran renta mensual en dólares, vienen en inglés y te obligan a trabajar como ellos quieren; el de Hana se hace a la medida de tu proceso, en español y sin renta por usuario. Desde $19,900 MXN, y la automatización de seguimiento se suma por $4,900.</p>
+          <p>Es tu sistema de ventas y seguimiento: los leads llegan desde tus campañas, tu landing y WhatsApp a un pipeline por etapas, se asignan a un vendedor, reciben recordatorios de seguimiento y cada pago y comisión queda registrado. Los CRM famosos cobran renta mensual en dólares, vienen en inglés y te obligan a trabajar como ellos quieren; el de Hana se hace a la medida de tu proceso, en español y sin renta por usuario. Desde $29,300 MXN, y la automatización de seguimiento se suma por $4,900.</p>
         </details>
         <details>
           <summary>¿Y si mi negocio ya opera pero todo depende de mí?</summary>
@@ -2239,18 +2313,22 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
     landing:{name:"Landing que vende",price:"$4,900",label:"Landing que vende · pago único"},
     portal:{name:"Portal de clientes",price:"$14,900",label:"Portal de clientes · pago único"},
     sistema:{name:"Sistema completo",price:"desde $24,900",label:"Sistema completo · según alcance"},
-    crm:{name:"CRM de ventas y seguimiento",price:"desde $19,900",label:"CRM de ventas y seguimiento · según alcance"},
+    crm:{name:"CRM de ventas y seguimiento",price:"desde $29,300",label:"CRM de ventas y seguimiento · según alcance"},
     academia:{name:"Academia en línea llave en mano",price:"desde $39,900",label:"Academia en línea llave en mano · según alcance",note:"Incluye la suite de clases grabadas con evaluaciones y progreso por alumno."},
 clases:{name:"Suite de clases grabadas",price:"desde $19,900",label:"Suite de clases grabadas · según alcance",note:"Temas por pasos, evaluaciones, audiolibros y progreso por alumno."},
 agenda:{name:"Agenda en línea",price:"$4,900",label:"Agenda en línea · implementación",note:"Mensualidad de la agenda en línea: $490 MXN al mes (hosting, recordatorios por WhatsApp y soporte). La implementación es de $2,900 MXN si ya tengo página o portal con Hana. Contrato mínimo de 12 meses."},
 lealtad:{name:"Programa de lealtad con sellos",price:"$2,900",label:"Programa de lealtad · implementación",note:"Mensualidad del programa de lealtad: $490 MXN al mes, o $4,900 MXN al año (2 meses gratis). Contrato mínimo de 12 meses."},
     manual:{name:"Manual de procedimientos + automatización",price:"desde $7,900",label:"Manual de procedimientos + automatización · según alcance"},
     arranque:{name:"Kit de arranque para emprendedores",price:"$9,900",label:"Kit de arranque para emprendedores · pago único"},
+    bandas:{name:"App web y EPK para bandas y artistas",price:"desde $9,900",label:"App web y EPK para bandas · según alcance"},
+    noticias:{name:"Portal de noticias y contenido",price:"desde $14,900",label:"Portal de noticias y contenido · según alcance"},
+    trading:{name:"Plataforma de servicios de trading",price:"desde $59,900",label:"Plataforma de servicios de trading · por etapas",note:"Mantenimiento desde $1,990 MXN al mes. La licencia de precios en vivo se contrata aparte, a nombre de mi empresa."},
     nose:{name:"asesoría para elegir paquete",price:"—",label:"Te asesoramos sin costo"}
   };
-  var CODIGO={portal:"$26,900",sistema:"desde $37,900",crm:"desde $31,900",clases:"desde $31,900",academia:"desde $59,900"};
+  var CODIGO={portal:"$26,900",sistema:"desde $37,900",trading:"desde $89,900",crm:"desde $44,900",clases:"desde $31,900",academia:"desde $59,900"};
   var MODO={adm:{n:"Requiere mantenimiento (desde $990/mes) para seguir en línea. Si cancelas, te llevas tu dominio, tus datos y tu contenido.",l:"Modalidad: Administrado por Hana (si cancelo me llevo dominio, datos y contenido; el código es de Hana)."},
     cod:{n:"Incluye una copia del código con licencia para usarla y modificarla en tu negocio. La propiedad sigue siendo de Hana y no se puede revender. El mantenimiento es opcional.",l:"Modalidad: Con código incluido (copia con licencia de uso para mi negocio; la propiedad es de Hana)."}};
+  var ref='';
   var plan={}, base={}; Object.keys(CODIGO).forEach(function(k){base[k]=packs[k].price; plan[k]="adm"});
   function setPlan(k,m){
     plan[k]=m; packs[k].price=m==="cod"?CODIGO[k]:base[k];
@@ -2292,12 +2370,13 @@ lealtad:{name:"Programa de lealtad con sellos",price:"$2,900",label:"Programa de
     });
   });
   [biz,need].forEach(function(el){el.addEventListener('input',render);});
-  packSel.addEventListener('change',render);
+  packSel.addEventListener('change',function(){ref='';render()});
   maintSel.addEventListener('change',render);
 
   function render(){
-    var p=packs[packSel.value], pm=plan[packSel.value], bp=document.getElementById('bwPlan');
-    bp.hidden=!pm; if(pm) paintPlan(bp.querySelector('.pl'),pm);
+    var p=packs[packSel.value], pm=plan[packSel.value], bp=document.getElementById('bwPlan'), tr=packSel.value==='trading';
+    [].forEach.call(maintSel.options,function(o){o.hidden=o.disabled=tr&&o.value.indexOf('basico')===0}); if(tr&&maintSel.value.indexOf('basico')===0) maintSel.value='pro-mensual';
+    bp.hidden=!pm; if(pm){paintPlan(bp.querySelector('.pl'),pm); if(tr){var bn=bp.querySelector('.pl').nextElementSibling; bn.textContent=bn.textContent.replace('$990','$1,990')}}
     estPrice.textContent=p.price;
     estLabel.textContent=p.label;
     var m=(packSel.value==='tarjeta'||packSel.value==='identidad'||packSel.value==='lealtad'||packSel.value==='agenda')?null:maints[maintSel.value];
@@ -2311,6 +2390,7 @@ lealtad:{name:"Programa de lealtad con sellos",price:"$2,900",label:"Programa de
     var lines=["Hola, Hana Sistemas. Quiero cotizar un sistema para mi negocio."];
     if(biz.value.trim()) lines.push("Negocio: "+biz.value.trim());
     lines.push("Paquete de interés: "+p.name+(p.price.indexOf("$")>-1?" ("+p.price+" MXN)":(p.price==="a cotizar"?" (a cotizar según alcance)":"")));
+    if(ref) lines.push("Me interesó del portafolio: "+ref+".");
     if(pm) lines.push(MODO[pm].l);
     if(p.note) lines.push(p.note);
     if(m) lines.push(m.line);
@@ -2324,7 +2404,7 @@ lealtad:{name:"Programa de lealtad con sellos",price:"$2,900",label:"Programa de
 
   document.querySelectorAll('[data-pack]').forEach(function(b){
     b.addEventListener('click',function(){
-      packSel.value=b.getAttribute('data-pack');
+      packSel.value=b.getAttribute('data-pack'); ref=b.getAttribute('data-ref')||'';
       render();
       window.__briefOpen?window.__briefOpen():document.getElementById('brief').scrollIntoView({behavior:'smooth'});
     });
@@ -2710,7 +2790,7 @@ if(hero&&!reduce){
   all('[data-open-tab]').forEach(function(a){a.addEventListener('click',function(){pick($(a.getAttribute('data-open-tab')))})});
 
   /* ---------- Brief por pasos ---------- */
-  var GROUPS=[['Una tarjeta digital',['tarjeta']],['Una página o portal',['landing','portal','sistema']],['Vender y dar seguimiento',['crm']],
+  var GROUPS=[['Una tarjeta digital',['tarjeta']],['Una página o portal',['landing','portal','sistema','noticias','bandas','trading']],['Vender y dar seguimiento',['crm']],
     ['Agendar citas o que regresen mis clientes',['agenda','lealtad']],['Dar clases en línea',['clases','academia']],
     ['Empezar u ordenar mi negocio',['arranque','identidad','manual']],['No sé, asesórenme',['nose']]];
   var SIN_MANT=['tarjeta','identidad','lealtad','agenda'];
@@ -2783,8 +2863,10 @@ if(hero&&!reduce){
   function detail(o){
     var box=$('pfDetail'), n=o.cloneNode(true); n.removeAttribute('id'); n.removeAttribute('style'); n.className='case'; n.hidden=false;
     var cv=n.querySelector('.cover'); if(cv) cv.style.background=getComputedStyle(o.querySelector('.cover')).background; box.textContent=''; box.appendChild(n); dlg.setAttribute('aria-label',o.querySelector('h3').textContent);
+    var tl=grid.querySelector('.pf-tile[data-from="'+o.getAttribute('data-key')+'"]'), by=$('pfBuy'); $('pfBuyPrice').textContent=tl.getAttribute('data-price')+' MXN'; $('pfBuyNote').textContent=tl.getAttribute('data-note'); by.setAttribute('data-pack',tl.getAttribute('data-buy')); by.setAttribute('data-ref',tl.querySelector('h4').textContent);
     if(dlg.open) return; if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open',''); dlg.scrollTop=0;
   }
+  dlg.addEventListener('click',function(e){if(e.target.closest('#pfBuy')&&dlg.open) dlg.close()},true);
   $('pfClose').addEventListener('click',function(){dlg.close?dlg.close():dlg.removeAttribute('open')});
   dlg.addEventListener('click',function(e){if(e.target===dlg) dlg.close()});
   var tiles=all('.pf-tile',grid);
@@ -2938,6 +3020,30 @@ if(hero&&!reduce){
   d.addEventListener('close',fin);
   d.querySelector('.vid-x').addEventListener('click',cerrar);
   d.addEventListener('click',function(e){ if(e.target===d) cerrar(); });
+})();
+</script>
+<script>
+(function(){
+  var L=[['tarjeta','Tarjeta digital','$990','Primer año · renovación de $490 al año'],['landing','Landing que vende','$4,900','Entrega: 5 a 7 días · mantenimiento desde $990/mes'],
+    ['portal','Portal de clientes','$14,900','Entrega: 2 a 3 semanas · mantenimiento desde $990/mes'],['sistema','Sistema completo','desde $24,900','Entrega: 3 a 5 semanas · mantenimiento desde $990/mes']];
+  var m=document.getElementById('mapa'), $=function(i){return document.getElementById(i)}; if(!m) return;
+  var lv=[].slice.call(m.children), timer;
+  function set(n){
+    m.setAttribute('data-n',n);
+    lv.forEach(function(c,i){c.classList.toggle('is-on',i<n); c.querySelector('.mp-h').setAttribute('aria-pressed',i===n-1)});
+    var d=L[n-1]; $('mpName').textContent=d[1]; $('mpNote').textContent=d[3]; $('mpPrice').firstChild.nodeValue=d[2]+' '; $('mpBuy').setAttribute('data-pack',d[0]);
+  }
+  m.addEventListener('click',function(e){var b=e.target.closest('.mp-h'); if(b){clearTimeout(timer); set(+b.getAttribute('data-lv'))}});
+  [].forEach.call(document.querySelectorAll('.mp-ad'),function(a){a.addEventListener('click',function(){
+    var on=a.getAttribute('aria-pressed')!=='true'; a.setAttribute('aria-pressed',on);
+    [].forEach.call(document.querySelectorAll('#fnChips button'),function(c){if(c.textContent.trim()===a.getAttribute('data-chip')&&(c.getAttribute('aria-pressed')==='true')!==on) c.click()});
+  })});
+  // al llegar a la sección se ilumina nivel por nivel, una sola vez
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    var io=new IntersectionObserver(function(es){ if(!es[0].isIntersecting) return; io.disconnect(); var n=1; set(1);
+      (function next(){timer=setTimeout(function(){set(++n); if(n<4) next()},750)})();
+    },{threshold:.35}); io.observe(m);
+  }
 })();
 </script>
 </body>
