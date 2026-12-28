@@ -1232,6 +1232,7 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
   .pf-btns{grid-template-columns:1fr;margin:0 11px 11px}.pf-btns .btn-gold{display:none}
   .buybar{padding:11px 14px;gap:10px}.buybar b{font-size:18px}.buybar span{font-size:12px;line-height:1.35}
 }
+@media(max-width:640px){.est:has(#estPrice){display:block}#estPrice{display:block;margin-top:4px}}
 /* Mapa: de la tarjeta al sistema completo */
 .mp{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .mp ul{list-style:none;margin:0;padding:0}
@@ -1539,7 +1540,7 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
         </ul></div></div>
         <div class="stk"><div class="stk-in"><h3><span>04 ·</span> Plataformas y contenido</h3>
         <ul class="pf-tiles">
-          <li class="pf-tile" data-from="financiera" data-buy="trading" data-price="desde $59,900" data-note="Mantenimiento desde $1,990/mes · licencia de precios en vivo aparte"><div class="cover static"><img decoding="async" alt=""></div><h4>Servicios financieros dinámicos para trading</h4><p class="pf-price"><small>desde</small> $59,900 <small>MXN</small></p><div class="pf-btns"><button type="button" class="btn btn-ghost btn-sm" aria-haspopup="dialog" aria-label="Ver detalle: Servicios financieros dinámicos para trading">Ver detalle</button><button type="button" class="btn btn-gold btn-sm" data-pack="trading" data-ref="Servicios financieros dinámicos para trading" aria-label="Lo quiero: Servicios financieros dinámicos para trading">Lo quiero</button></div></li>
+          <li class="pf-tile" data-from="financiera" data-buy="trading" data-price="desde $169,900" data-note="Incluye tu primer año de licencia de precios en vivo. Después, mantenimiento desde $1,990/mes y renovación anual de la licencia aparte."><div class="cover static"><img decoding="async" alt=""></div><h4>Servicios financieros dinámicos para trading</h4><p class="pf-price"><small>desde</small> $169,900 <small>MXN</small></p><div class="pf-btns"><button type="button" class="btn btn-ghost btn-sm" aria-haspopup="dialog" aria-label="Ver detalle: Servicios financieros dinámicos para trading">Ver detalle</button><button type="button" class="btn btn-gold btn-sm" data-pack="trading" data-ref="Servicios financieros dinámicos para trading" aria-label="Lo quiero: Servicios financieros dinámicos para trading">Lo quiero</button></div></li>
           <li class="pf-tile" data-from="graficas" data-buy="sistema" data-price="desde $24,900" data-note="Entrega: 3 a 5 semanas · mantenimiento desde $990/mes"><div class="cover static"><img decoding="async" alt=""></div><h4>Sistemas de análisis completos: gráficas, calculadoras y más</h4><p class="pf-price"><small>desde</small> $24,900 <small>MXN</small></p><div class="pf-btns"><button type="button" class="btn btn-ghost btn-sm" aria-haspopup="dialog" aria-label="Ver detalle: Sistemas de análisis completos: gráficas, calculadoras y más">Ver detalle</button><button type="button" class="btn btn-gold btn-sm" data-pack="sistema" data-ref="Sistemas de análisis completos: gráficas, calculadoras y más" aria-label="Lo quiero: Sistemas de análisis completos: gráficas, calculadoras y más">Lo quiero</button></div></li>
           <li class="pf-tile" data-from="noticias" data-buy="noticias" data-price="desde $14,900" data-note="Mantenimiento desde $990/mes"><div class="cover static"><img decoding="async" alt=""></div><h4>Portal de noticias y contenido para tu marca</h4><p class="pf-price"><small>desde</small> $14,900 <small>MXN</small></p><div class="pf-btns"><button type="button" class="btn btn-ghost btn-sm" aria-haspopup="dialog" aria-label="Ver detalle: Portal de noticias y contenido para tu marca">Ver detalle</button><button type="button" class="btn btn-gold btn-sm" data-pack="noticias" data-ref="Portal de noticias y contenido para tu marca" aria-label="Lo quiero: Portal de noticias y contenido para tu marca">Lo quiero</button></div></li>
           <li class="pf-tile" data-from="bandas" data-buy="bandas" data-price="desde $9,900" data-note="Mantenimiento desde $990/mes"><div class="cover static"><img decoding="async" alt=""></div><h4>Apps web y EPK para bandas y artistas</h4><p class="pf-price"><small>desde</small> $9,900 <small>MXN</small></p><div class="pf-btns"><button type="button" class="btn btn-ghost btn-sm" aria-haspopup="dialog" aria-label="Ver detalle: Apps web y EPK para bandas y artistas">Ver detalle</button><button type="button" class="btn btn-gold btn-sm" data-pack="bandas" data-ref="Apps web y EPK para bandas y artistas" aria-label="Lo quiero: Apps web y EPK para bandas y artistas">Lo quiero</button></div></li>
@@ -2143,7 +2144,7 @@ body.en-sim .mobile-cta{opacity:0!important;visibility:hidden;pointer-events:non
             <option value="landing">Landing que vende — $4,900 MXN</option>
             <option value="portal" selected>Portal de clientes — $14,900 MXN</option>
             <option value="sistema">Sistema completo — desde $24,900 MXN</option>
-            <option value="trading">Plataforma de servicios de trading — desde $59,900 MXN</option>
+            <option value="trading">Plataforma de servicios de trading — desde $169,900 MXN, con primer año de precios en vivo</option>
             <option value="noticias">Portal de noticias y contenido — desde $14,900 MXN</option>
             <option value="bandas">App web y EPK para bandas y artistas — desde $9,900 MXN</option>
             <option value="crm">CRM de ventas y seguimiento — desde $29,300 MXN</option>
@@ -2322,10 +2323,10 @@ lealtad:{name:"Programa de lealtad con sellos",price:"$2,900",label:"Programa de
     arranque:{name:"Kit de arranque para emprendedores",price:"$9,900",label:"Kit de arranque para emprendedores · pago único"},
     bandas:{name:"App web y EPK para bandas y artistas",price:"desde $9,900",label:"App web y EPK para bandas · según alcance"},
     noticias:{name:"Portal de noticias y contenido",price:"desde $14,900",label:"Portal de noticias y contenido · según alcance"},
-    trading:{name:"Plataforma de servicios de trading",price:"desde $59,900",label:"Plataforma de servicios de trading · por etapas",note:"Mantenimiento desde $1,990 MXN al mes. La licencia de precios en vivo se contrata aparte, a nombre de mi empresa."},
+    trading:{name:"Plataforma de servicios de trading",price:"desde $169,900",label:"Plataforma de servicios de trading · por etapas",note:"Incluye el primer año de la licencia de precios en vivo, a nombre de mi empresa. Después, mantenimiento desde $1,990 MXN al mes y renovación anual de la licencia aparte."},
     nose:{name:"asesoría para elegir paquete",price:"—",label:"Te asesoramos sin costo"}
   };
-  var CODIGO={portal:"$26,900",sistema:"desde $37,900",trading:"desde $89,900",crm:"desde $44,900",clases:"desde $31,900",academia:"desde $59,900"};
+  var CODIGO={portal:"$26,900",sistema:"desde $37,900",trading:"desde $199,900",crm:"desde $44,900",clases:"desde $31,900",academia:"desde $59,900"};
   var MODO={adm:{n:"Requiere mantenimiento (desde $990/mes) para seguir en línea. Si cancelas, te llevas tu dominio, tus datos y tu contenido.",l:"Modalidad: Administrado por Hana (si cancelo me llevo dominio, datos y contenido; el código es de Hana)."},
     cod:{n:"Incluye una copia del código con licencia para usarla y modificarla en tu negocio. La propiedad sigue siendo de Hana y no se puede revender. El mantenimiento es opcional.",l:"Modalidad: Con código incluido (copia con licencia de uso para mi negocio; la propiedad es de Hana)."}};
   var ref='';
