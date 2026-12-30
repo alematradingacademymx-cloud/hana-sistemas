@@ -159,6 +159,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 .soc .si{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
 .soc .si svg{width:22px;height:22px;color:#fff}
 .soc .fb{background:#1877f2}.soc .ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}.soc .tt{background:#111;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.soc .fb,.soc .ig,.soc .tt{background:#142f25;box-shadow:inset 0 0 0 1px rgba(255,211,92,.4)}.soc .si svg{color:#ffd35c}
 .soc .st{margin-left:auto;font-size:12px;font-weight:800;color:var(--faint)}
 .soc[href]:hover{border-color:rgba(255,211,92,.55)}
 .soc[aria-disabled="true"]{opacity:.6;cursor:default}
@@ -2660,7 +2661,7 @@ var qrcode = function() {
 
 
   /* Redes sociales: pega aquí el enlace de cada red cuando esté lista */
-  var SOCIAL={facebook:'',instagram:'',tiktok:''};
+  var SOCIAL={facebook:'https://www.facebook.com/hanasistemas.mx',instagram:'https://www.instagram.com/hanasistemasmx/',tiktok:''};
   var sheet=document.getElementById('socialSheet'),lastFocus=null;
   document.querySelectorAll('.soc').forEach(function(a){
     var u=SOCIAL[a.getAttribute('data-net')],st=a.querySelector('.st');
